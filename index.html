@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
     --ivory: #faf6ed;
     --gold: #b49a65;
@@ -82,7 +83,7 @@ section {
     margin: 25px auto;
 }
 
-/* Opening screen */
+/* OPENING ENVELOPE */
 
 #cover {
     min-height: 100vh;
@@ -160,7 +161,7 @@ section {
     display: none;
 }
 
-/* Main couple photograph */
+/* MAIN OPENING COUPLE PHOTOGRAPH */
 
 .hero {
     position: relative;
@@ -170,7 +171,7 @@ section {
         #00000015,
         #00000070
     ),
-    url('couple3.jpeg') center / cover;
+    url('couple%203.jpeg') center / cover;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -188,7 +189,7 @@ section {
     letter-spacing: 3px;
 }
 
-/* Countdown */
+/* WEDDING COUNTDOWN */
 
 .countdown-section {
     background: #f1e9da;
@@ -220,7 +221,7 @@ section {
     letter-spacing: 1px;
 }
 
-/* Bride and groom */
+/* BRIDE AND GROOM */
 
 .couple-grid {
     display: flex;
@@ -249,7 +250,7 @@ section {
     margin: 25px 0 10px;
 }
 
-/* Wedding details */
+/* WEDDING VENUE */
 
 .venue-section {
     background: #ede3d0;
@@ -293,7 +294,7 @@ section {
     cursor: pointer;
 }
 
-/* Photo gallery */
+/* PHOTO GALLERY */
 
 .gallery {
     display: grid;
@@ -312,6 +313,8 @@ section {
     border: 1px solid #d6c4a2;
 }
 
+/* FOOTER */
+
 footer {
     padding: 60px 20px;
     background: #e9ddc8;
@@ -322,7 +325,7 @@ footer h2 {
     margin-bottom: 15px;
 }
 
-/* Scroll animation */
+/* SCROLL ANIMATIONS */
 
 .reveal {
     opacity: 0;
@@ -335,7 +338,10 @@ footer h2 {
     transform: translateY(0);
 }
 
+/* MOBILE RESPONSIVE DESIGN */
+
 @media (max-width: 600px) {
+
     .gallery img {
         height: 230px;
     }
@@ -355,21 +361,25 @@ footer h2 {
     .couple-grid {
         gap: 22px;
     }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *, *::before, *::after {
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- Animated opening envelope -->
+<!-- OPENING ENVELOPE -->
 
 <section id="cover">
 
@@ -386,7 +396,9 @@ footer h2 {
             onclick="openInvitation(this)">
 
         <span class="bottom-flap"></span>
+
         <span class="flap"></span>
+
         <span class="seal">A&amp;A</span>
 
     </button>
@@ -397,9 +409,11 @@ footer h2 {
 
 </section>
 
-<!-- Main wedding website -->
+<!-- MAIN WEDDING WEBSITE -->
 
 <main id="main">
+
+    <!-- OPENING COUPLE PHOTOGRAPH -->
 
     <section class="hero">
 
@@ -410,13 +424,16 @@ footer h2 {
         <p>05 SEPTEMBER 2027</p>
 
         <a href="#welcome"
-           style="color:white;text-decoration:none;font-size:30px;">
+           style="color:white;text-decoration:none;font-size:30px;"
+           aria-label="Scroll to invitation">
+
            ↓
+
         </a>
 
     </section>
 
-    <!-- Welcome message -->
+    <!-- WELCOME MESSAGE -->
 
     <section id="welcome" class="reveal">
 
@@ -444,7 +461,7 @@ footer h2 {
 
     </section>
 
-    <!-- Live countdown -->
+    <!-- LIVE WEDDING COUNTDOWN -->
 
     <section class="countdown-section reveal">
 
@@ -457,23 +474,35 @@ footer h2 {
         <div class="countdown">
 
             <div class="time-box">
+
                 <span id="days">00</span>
+
                 <small>DAYS</small>
+
             </div>
 
             <div class="time-box">
+
                 <span id="hours">00</span>
+
                 <small>HOURS</small>
+
             </div>
 
             <div class="time-box">
+
                 <span id="minutes">00</span>
+
                 <small>MINUTES</small>
+
             </div>
 
             <div class="time-box">
+
                 <span id="seconds">00</span>
+
                 <small>SECONDS</small>
+
             </div>
 
         </div>
@@ -482,15 +511,19 @@ footer h2 {
 
     </section>
 
-    <!-- Meet the couple -->
+    <!-- MEET THE COUPLE -->
 
     <section class="reveal">
 
-        <p class="small">Two hearts, one beautiful beginning</p>
+        <p class="small">
+            Two hearts, one beautiful beginning
+        </p>
 
         <h2>Meet the Couple</h2>
 
         <div class="couple-grid">
+
+            <!-- GROOM -->
 
             <div class="person">
 
@@ -502,6 +535,8 @@ footer h2 {
                 <p class="small">The Groom</p>
 
             </div>
+
+            <!-- BRIDE -->
 
             <div class="person">
 
@@ -518,7 +553,7 @@ footer h2 {
 
     </section>
 
-    <!-- Wedding venue -->
+    <!-- WEDDING DETAILS -->
 
     <section class="venue-section reveal">
 
@@ -547,10 +582,15 @@ footer h2 {
             <div class="gold-line"></div>
 
             <h3 style="font-size:27px;font-weight:normal;">
+
                 Pranavam Convention Center
+
             </h3>
 
-            <p>Bharanikavu, Kollam<br>Kerala, India</p>
+            <p>
+                Bharanikavu, Kollam<br>
+                Kerala, India
+            </p>
 
             <a class="gold-button"
                href="https://www.google.com/maps/search/?api=1&query=Pranavam+Convention+Center+Bharanikavu+Kollam"
@@ -565,7 +605,7 @@ footer h2 {
 
     </section>
 
-    <!-- Photo gallery -->
+    <!-- PHOTO GALLERY -->
 
     <section class="reveal">
 
@@ -587,13 +627,15 @@ footer h2 {
 
     </section>
 
-    <!-- Closing message -->
+    <!-- CLOSING MESSAGE -->
 
     <footer>
 
         <div class="ornament">♡</div>
 
-        <p>We can't wait to celebrate with you!</p>
+        <p>
+            We can't wait to celebrate with you!
+        </p>
 
         <p class="small">With love</p>
 
@@ -607,23 +649,26 @@ footer h2 {
 
 <script>
 
-/* Personalised guest greeting */
+/* PERSONALISED GUEST GREETING */
 
 const guest = new URLSearchParams(
     window.location.search
 ).get('guest');
 
 if (guest && guest.trim()) {
+
     document.getElementById(
         'guestGreeting'
     ).textContent = 'Dear ' + guest;
+
 }
 
-/* Envelope opening */
+/* ENVELOPE OPENING ANIMATION */
 
 function openInvitation(envelope) {
 
     envelope.disabled = true;
+
     envelope.classList.add('open');
 
     setTimeout(function() {
@@ -641,13 +686,16 @@ function openInvitation(envelope) {
         document.querySelectorAll(
             '.reveal'
         ).forEach(function(section) {
+
             observer.observe(section);
+
         });
 
     }, 900);
+
 }
 
-/* Wedding countdown in Indian Standard Time */
+/* WEDDING COUNTDOWN - INDIAN STANDARD TIME */
 
 const weddingDate = new Date(
     '2027-09-05T11:00:00+05:30'
@@ -688,30 +736,39 @@ function updateCountdown() {
         .textContent = String(seconds).padStart(2, '0');
 
     if (difference === 0) {
+
         document.getElementById(
             'countdownMessage'
         ).textContent = 'Our special day has arrived!';
+
     }
+
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
-/* Scroll animations */
+/* SCROLL REVEAL ANIMATIONS */
 
 const observer = new IntersectionObserver(
+
     function(entries) {
 
         entries.forEach(function(entry) {
 
             if (entry.isIntersecting) {
+
                 entry.target.classList.add('visible');
+
                 observer.unobserve(entry.target);
+
             }
 
         });
 
     }, { threshold: 0.08 }
+
 );
 
 </script>
