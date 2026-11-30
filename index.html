@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akhil & Ardra | Wedding Invitation</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse, #fffdf7, #e9e0d1);
+    color: #776044;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 65px);
+    font-weight: normal;
+    font-style: italic;
+    margin: 25px 0;
+}
+
+.envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    background: #f4ebd9;
+    border: 1px solid #d5c4a4;
+    box-shadow: 0 12px 30px #8a785540;
+    cursor: pointer;
+    margin: 35px 0;
+    transition: transform 0.8s, opacity 0.8s;
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    background: #faf2e3;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 0.8s;
+}
+
+.seal {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #ad8951;
+    color: #fff5df;
+    border: 3px double #ddc394;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open {
+    transform: translateY(-30px);
+    opacity: 0;
+}
+
+#invitation {
+    display: none;
+    animation: fadeIn 1.5s ease;
+}
+
+.invitation-card {
+    width: 100%;
+    max-width: 550px;
+    padding: 45px 20px;
+    border: 1px solid #cbb58b;
+}
+
+p {
+    line-height: 1.8;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<section id="cover">
+
+    <p class="subtitle">A CELEBRATION OF LOVE</p>
+
+    <h1>Akhil &amp; Ardra</h1>
+
+    <p>Together with our families</p>
+
+    <button class="envelope"
+            aria-label="Open wedding invitation"
+            onclick="openInvitation(this)">
+        <span class="flap"></span>
+        <span class="seal">A&amp;A</span>
+    </button>
+
+    <p class="subtitle">TAP TO OPEN YOUR INVITATION</p>
+
+</section>
+
+<section id="invitation">
+
+    <div class="invitation-card">
+
+        <div style="font-size:35px;">❦</div>
+
+        <p class="subtitle">WITH GOD'S BLESSINGS</p>
+
+        <h1>Akhil &amp; Ardra</h1>
+
+        <p>Two hearts. One beautiful beginning.</p>
+
+        <p>
+            Together with our families,<br>
+            we joyfully invite you to celebrate<br>
+            our special day.
+        </p>
+
+        <div style="font-size:35px;">♡</div>
+
+    </div>
+
+</section>
+
+<script>
+function openInvitation(envelope) {
+    envelope.classList.add("open");
+
+    setTimeout(function() {
+        document.getElementById("cover").style.display = "none";
+        document.getElementById("invitation").style.display = "flex";
+    }, 800);
+}
+</script>
+
+</body>
+</html>
