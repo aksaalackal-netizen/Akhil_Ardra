@@ -4,77 +4,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akhil & Ardra | Wedding Invitation</title>
+<title>Akhil & Ardra | Our Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --ivory: #faf6ed;
+    --gold: #b49a65;
+    --dark: #6d5735;
+}
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background: radial-gradient(ellipse, #fffdf7, #e9e0d1);
-    color: #776044;
-    font-family: Georgia, serif;
+    background: var(--ivory);
+    color: var(--dark);
     text-align: center;
+    font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
-section {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
+button, a {
+    -webkit-tap-highlight-color: transparent;
 }
 
-.subtitle {
-    font-size: 11px;
-    letter-spacing: 4px;
+h1, h2, p {
+    margin-top: 0;
 }
 
 h1 {
-    font-size: clamp(38px, 8vw, 65px);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(60px, 12vw, 100px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
     font-weight: normal;
-    font-style: italic;
-    margin: 25px 0;
+}
+
+p {
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+.small {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    line-height: 2;
+    text-transform: uppercase;
+}
+
+section {
+    padding: 75px 22px;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.gold-line {
+    width: 85px;
+    height: 1px;
+    background: var(--gold);
+    margin: 25px auto;
+}
+
+/* Opening screen */
+
+#cover {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(
+        ellipse, #fffdf8, #e9ddc8
+    );
+    padding: 25px;
+}
+
+#cover h1 {
+    margin: 20px 0;
 }
 
 .envelope {
+    width: 290px;
+    max-width: 90%;
+    height: 185px;
     position: relative;
-    width: 280px;
-    height: 180px;
-    background: #f4ebd9;
-    border: 1px solid #d5c4a4;
-    box-shadow: 0 12px 30px #8a785540;
+    background: #eee1c9;
+    border: 1px solid #cbb58b;
+    box-shadow: 0 15px 35px #806b4333;
     cursor: pointer;
     margin: 35px 0;
-    transition: transform 0.8s, opacity 0.8s;
+    transition: opacity 1s, transform 1s;
+}
+
+.bottom-flap {
+    position: absolute;
+    inset: 0;
+    background: #f4e8d4;
+    clip-path: polygon(0 100%, 50% 38%, 100% 100%);
 }
 
 .flap {
     position: absolute;
     inset: 0;
-    background: #faf2e3;
-    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    background: #fff5e4;
+    clip-path: polygon(0 0, 100% 0, 50% 60%);
     transform-origin: top;
     transition: transform 0.8s;
 }
 
 .seal {
     position: absolute;
-    top: 43%;
     left: 50%;
+    top: 44%;
     transform: translateX(-50%);
-    width: 54px;
-    height: 54px;
+    background: #ad8950;
+    border: 4px double #e8d0a2;
     border-radius: 50%;
-    background: #ad8951;
-    color: #fff5df;
-    border: 3px double #ddc394;
+    color: #fff3d9;
+    width: 58px;
+    height: 58px;
     display: grid;
     place-items: center;
-    font-size: 18px;
+    font-family: Georgia, serif;
+    font-size: 19px;
 }
 
 .envelope.open .flap {
@@ -82,87 +152,568 @@ h1 {
 }
 
 .envelope.open {
-    transform: translateY(-30px);
     opacity: 0;
+    transform: translateY(-35px);
 }
 
-#invitation {
+#main {
     display: none;
-    animation: fadeIn 1.5s ease;
 }
 
-.invitation-card {
-    width: 100%;
-    max-width: 550px;
-    padding: 45px 20px;
+/* Main couple photograph */
+
+.hero {
+    position: relative;
+    min-height: 95vh;
+    background: linear-gradient(
+        to bottom,
+        #00000015,
+        #00000070
+    ),
+    url('couple%201.jpeg') center / cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    color: white;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    margin: 15px 0;
+    text-shadow: 0 3px 15px #00000055;
+}
+
+.hero p {
+    letter-spacing: 3px;
+}
+
+/* Countdown */
+
+.countdown-section {
+    background: #f1e9da;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.time-box {
+    width: 76px;
+    padding: 20px 5px;
     border: 1px solid #cbb58b;
+    background: #fffaf2;
 }
 
-p {
-    line-height: 1.8;
+.time-box span {
+    display: block;
+    font-size: 34px;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+.time-box small {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* Bride and groom */
+
+.couple-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 750px;
+    margin: auto;
+}
+
+.person {
+    width: 230px;
+    max-width: 100%;
+}
+
+.person img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 120px 120px 0 0;
+    border: 5px solid #fffdf8;
+    outline: 1px solid var(--gold);
+}
+
+.person h2 {
+    margin: 25px 0 10px;
+}
+
+/* Wedding details */
+
+.venue-section {
+    background: #ede3d0;
+}
+
+.venue-card {
+    max-width: 570px;
+    margin: auto;
+    padding: 45px 20px;
+    border: 1px solid var(--gold);
+    background: #faf6ed;
+}
+
+.date-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.date-number {
+    font-size: 65px;
+    border-left: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+    padding: 0 20px;
+}
+
+.gold-button {
+    display: inline-block;
+    padding: 15px 26px;
+    background: #9b8050;
+    border: none;
+    border-radius: 3px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+/* Photo gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    padding: 5px;
+    background: white;
+    border: 1px solid #d6c4a2;
+}
+
+footer {
+    padding: 60px 20px;
+    background: #e9ddc8;
+}
+
+footer h2 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+/* Scroll animation */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s, transform 1s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .gallery img {
+        height: 230px;
+    }
+
+    .person {
+        width: 42%;
+    }
+
+    .person img {
+        height: 220px;
+    }
+
+    .person h2 {
+        font-size: 38px;
+    }
+
+    .couple-grid {
+        gap: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- Animated opening envelope -->
+
 <section id="cover">
 
-    <p class="subtitle">A CELEBRATION OF LOVE</p>
+    <div class="ornament">❦</div>
+
+    <p class="small">A celebration of love</p>
 
     <h1>Akhil &amp; Ardra</h1>
 
-    <p>Together with our families</p>
+    <p id="guestGreeting">Dear Beloved Guest</p>
 
     <button class="envelope"
             aria-label="Open wedding invitation"
             onclick="openInvitation(this)">
+
+        <span class="bottom-flap"></span>
         <span class="flap"></span>
         <span class="seal">A&amp;A</span>
+
     </button>
 
-    <p class="subtitle">TAP TO OPEN YOUR INVITATION</p>
+    <p class="small">Tap to open your invitation</p>
+
+    <p>05 · 09 · 2027</p>
 
 </section>
 
-<section id="invitation">
+<!-- Main wedding website -->
 
-    <div class="invitation-card">
+<main id="main">
 
-        <div style="font-size:35px;">❦</div>
+    <section class="hero">
 
-        <p class="subtitle">WITH GOD'S BLESSINGS</p>
+        <p class="small">Together forever begins here</p>
 
         <h1>Akhil &amp; Ardra</h1>
 
-        <p>Two hearts. One beautiful beginning.</p>
+        <p>05 SEPTEMBER 2027</p>
+
+        <a href="#welcome"
+           style="color:white;text-decoration:none;font-size:30px;">
+           ↓
+        </a>
+
+    </section>
+
+    <!-- Welcome message -->
+
+    <section id="welcome" class="reveal">
+
+        <div class="ornament">❦</div>
+
+        <p class="small">With God's blessings</p>
+
+        <h2>We're Getting Married!</h2>
+
+        <div class="gold-line"></div>
 
         <p>
-            Together with our families,<br>
-            we joyfully invite you to celebrate<br>
-            our special day.
+            Together with our families,
+            we joyfully invite you to celebrate
+            the beginning of our forever.
         </p>
 
-        <div style="font-size:35px;">♡</div>
+        <p>
+            Your presence, love and blessings
+            will make our special day
+            even more beautiful.
+        </p>
 
-    </div>
+        <div class="ornament">♡</div>
 
-</section>
+    </section>
+
+    <!-- Live countdown -->
+
+    <section class="countdown-section reveal">
+
+        <p class="small">Counting down to forever</p>
+
+        <h2>Save the Date</h2>
+
+        <p>Sunday, 5 September 2027</p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p id="countdownMessage"></p>
+
+    </section>
+
+    <!-- Meet the couple -->
+
+    <section class="reveal">
+
+        <p class="small">Two hearts, one beautiful beginning</p>
+
+        <h2>Meet the Couple</h2>
+
+        <div class="couple-grid">
+
+            <div class="person">
+
+                <img src="akhil.jpeg"
+                     alt="Akhil">
+
+                <h2>Akhil</h2>
+
+                <p class="small">The Groom</p>
+
+            </div>
+
+            <div class="person">
+
+                <img src="ardra.jpeg"
+                     alt="Ardra">
+
+                <h2>Ardra</h2>
+
+                <p class="small">The Bride</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Wedding venue -->
+
+    <section class="venue-section reveal">
+
+        <p class="small">Join our celebration</p>
+
+        <h2>Wedding Details</h2>
+
+        <div class="venue-card">
+
+            <div class="ornament">❦</div>
+
+            <p class="small">Sunday</p>
+
+            <div class="date-row">
+
+                <span>SEPTEMBER</span>
+
+                <span class="date-number">05</span>
+
+                <span>2027</span>
+
+            </div>
+
+            <p>11:00 AM · IST</p>
+
+            <div class="gold-line"></div>
+
+            <h3 style="font-size:27px;font-weight:normal;">
+                Pranavam Convention Center
+            </h3>
+
+            <p>Bharanikavu, Kollam<br>Kerala, India</p>
+
+            <a class="gold-button"
+               href="https://www.google.com/maps/search/?api=1&query=Pranavam+Convention+Center+Bharanikavu+Kollam"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                GET DIRECTIONS
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Photo gallery -->
+
+    <section class="reveal">
+
+        <p class="small">Moments we cherish</p>
+
+        <h2>Our Memories</h2>
+
+        <div class="gallery">
+
+            <img src="couple%201.jpeg"
+                 alt="Akhil and Ardra together"
+                 loading="lazy">
+
+            <img src="couple%202.jpeg"
+                 alt="A beautiful moment together"
+                 loading="lazy">
+
+        </div>
+
+    </section>
+
+    <!-- Closing message -->
+
+    <footer>
+
+        <div class="ornament">♡</div>
+
+        <p>We can't wait to celebrate with you!</p>
+
+        <p class="small">With love</p>
+
+        <h2>Akhil &amp; Ardra</h2>
+
+        <p>05 · 09 · 2027</p>
+
+    </footer>
+
+</main>
 
 <script>
+
+/* Personalised guest greeting */
+
+const guest = new URLSearchParams(
+    window.location.search
+).get('guest');
+
+if (guest && guest.trim()) {
+    document.getElementById(
+        'guestGreeting'
+    ).textContent = 'Dear ' + guest;
+}
+
+/* Envelope opening */
+
 function openInvitation(envelope) {
-    envelope.classList.add("open");
+
+    envelope.disabled = true;
+    envelope.classList.add('open');
 
     setTimeout(function() {
-        document.getElementById("cover").style.display = "none";
-        document.getElementById("invitation").style.display = "flex";
-    }, 800);
+
+        document.getElementById(
+            'cover'
+        ).style.display = 'none';
+
+        document.getElementById(
+            'main'
+        ).style.display = 'block';
+
+        window.scrollTo(0, 0);
+
+        document.querySelectorAll(
+            '.reveal'
+        ).forEach(function(section) {
+            observer.observe(section);
+        });
+
+    }, 900);
 }
+
+/* Wedding countdown in Indian Standard Time */
+
+const weddingDate = new Date(
+    '2027-09-05T11:00:00+05:30'
+).getTime();
+
+function updateCountdown() {
+
+    const difference = Math.max(
+        0, weddingDate - Date.now()
+    );
+
+    const days = Math.floor(
+        difference / 86400000
+    );
+
+    const hours = Math.floor(
+        difference / 3600000
+    ) % 24;
+
+    const minutes = Math.floor(
+        difference / 60000
+    ) % 60;
+
+    const seconds = Math.floor(
+        difference / 1000
+    ) % 60;
+
+    document.getElementById('days')
+        .textContent = days;
+
+    document.getElementById('hours')
+        .textContent = String(hours).padStart(2, '0');
+
+    document.getElementById('minutes')
+        .textContent = String(minutes).padStart(2, '0');
+
+    document.getElementById('seconds')
+        .textContent = String(seconds).padStart(2, '0');
+
+    if (difference === 0) {
+        document.getElementById(
+            'countdownMessage'
+        ).textContent = 'Our special day has arrived!';
+    }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* Scroll animations */
+
+const observer = new IntersectionObserver(
+    function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, { threshold: 0.08 }
+);
+
 </script>
 
 </body>
