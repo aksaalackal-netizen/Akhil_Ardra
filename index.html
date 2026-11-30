@@ -1,19 +1,29 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akhil & Ardra | Our Wedding</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Akhil & Ardra | Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
 <style>
 
+/* =================================
+   COLOUR THEME
+================================= */
+
 :root {
-    --ivory: #faf6ed;
-    --gold: #b49a65;
-    --dark: #6d5735;
+    --ivory: #fffaf0;
+    --cream: #f4e8d3;
+    --gold: #c6a15b;
+    --dark-gold: #947039;
+    --brown: #594025;
+    --dark: #21170e;
 }
 
 * {
@@ -27,327 +37,960 @@ html {
 body {
     margin: 0;
     background: var(--ivory);
-    color: var(--dark);
+    color: var(--brown);
+    font-family: 'Lato', Arial, sans-serif;
     text-align: center;
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+}
+
+h2 {
+    font-size: clamp(30px, 6vw, 46px);
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.9;
 }
 
 button, a {
     -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, p {
-    margin-top: 0;
-}
-
-h1 {
-    font-family: 'Great Vibes', cursive;
-    font-size: clamp(60px, 12vw, 100px);
-    font-weight: 400;
-    line-height: 1.2;
-}
-
-h2 {
-    font-family: 'Great Vibes', cursive;
-    font-size: 48px;
-    font-weight: normal;
-}
-
-p {
-    font-size: 21px;
-    line-height: 1.7;
+button {
+    cursor: pointer;
 }
 
 .small {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 4px;
-    line-height: 2;
     text-transform: uppercase;
+    line-height: 2;
 }
 
 section {
-    padding: 75px 22px;
+    padding: 80px 22px;
 }
 
-.ornament {
-    color: var(--gold);
-    font-size: 35px;
-    margin: 20px 0;
-}
-
-.gold-line {
-    width: 85px;
-    height: 1px;
-    background: var(--gold);
-    margin: 25px auto;
-}
-
-/* OPENING ENVELOPE */
+/* =================================
+   GOLDEN ARCHITECTURAL ENTRANCE
+================================= */
 
 #cover {
+    position: relative;
     min-height: 100vh;
     min-height: 100dvh;
+
+    background:
+        linear-gradient(
+            rgba(20, 12, 5, 0.35),
+            rgba(20, 12, 5, 0.55)
+        ),
+        url('opening-temple.jpg')
+        center center / cover no-repeat;
+
     display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+
+    transition:
+        opacity 1.4s ease,
+        transform 1.4s ease;
+}
+
+#cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
     background: radial-gradient(
-        ellipse, #fffdf8, #e9ddc8
+        ellipse at center,
+        transparent 10%,
+        rgba(20, 10, 2, 0.45) 100%
     );
-    padding: 25px;
+
+    pointer-events: none;
 }
 
-#cover h1 {
-    margin: 20px 0;
-}
-
-.envelope {
-    width: 290px;
-    max-width: 90%;
-    height: 185px;
-    position: relative;
-    background: #eee1c9;
-    border: 1px solid #cbb58b;
-    box-shadow: 0 15px 35px #806b4333;
-    cursor: pointer;
-    margin: 35px 0;
-    transition: opacity 1s, transform 1s;
-}
-
-.bottom-flap {
-    position: absolute;
-    inset: 0;
-    background: #f4e8d4;
-    clip-path: polygon(0 100%, 50% 38%, 100% 100%);
-}
-
-.flap {
-    position: absolute;
-    inset: 0;
-    background: #fff5e4;
-    clip-path: polygon(0 0, 100% 0, 50% 60%);
-    transform-origin: top;
-    transition: transform 0.8s;
-}
-
-.seal {
-    position: absolute;
-    left: 50%;
-    top: 44%;
-    transform: translateX(-50%);
-    background: #ad8950;
-    border: 4px double #e8d0a2;
-    border-radius: 50%;
-    color: #fff3d9;
-    width: 58px;
-    height: 58px;
-    display: grid;
-    place-items: center;
-    font-family: Georgia, serif;
-    font-size: 19px;
-}
-
-.envelope.open .flap {
-    transform: rotateX(180deg);
-}
-
-.envelope.open {
+#cover.closing {
     opacity: 0;
-    transform: translateY(-35px);
+    transform: scale(1.05);
 }
 
-#main {
-    display: none;
-}
+/* =================================
+   ROYAL SAVE THE DATE CARD
+================================= */
 
-/* MAIN OPENING COUPLE PHOTOGRAPH */
+.entrance-card {
 
-.hero {
     position: relative;
-    min-height: 95vh;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 510px;
+
+    padding: 65px 25px 35px;
+
     background: linear-gradient(
-        to bottom,
-        #00000015,
-        #00000070
-    ),
-    url('couple%203.jpeg') center / cover;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    color: white;
-    padding: 70px 20px;
+        145deg,
+        rgba(255, 251, 239, 0.97),
+        rgba(240, 224, 192, 0.96)
+    );
+
+    border: 3px double #c6a15b;
+
+    border-radius:
+        49% 49% 18px 18px /
+        19% 19% 18px 18px;
+
+    box-shadow:
+        0 25px 65px #00000066,
+        inset 0 0 35px #c6a15b25;
+
+    animation: cardArrival 1.8s ease;
+
 }
 
-.hero h1 {
-    margin: 15px 0;
-    text-shadow: 0 3px 15px #00000055;
+.entrance-card::before {
+
+    content: "";
+
+    position: absolute;
+    inset: 8px;
+
+    border: 1px solid #c6a15b80;
+
+    border-radius:
+        49% 49% 12px 12px /
+        18% 18% 12px 12px;
+
+    pointer-events: none;
+
 }
 
-.hero p {
-    letter-spacing: 3px;
+@keyframes cardArrival {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
 }
 
-/* WEDDING COUNTDOWN */
+/* GOLDEN DECORATIONS */
 
-.countdown-section {
-    background: #f1e9da;
-}
-
-.countdown {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 35px;
-}
-
-.time-box {
-    width: 76px;
-    padding: 20px 5px;
-    border: 1px solid #cbb58b;
-    background: #fffaf2;
-}
-
-.time-box span {
-    display: block;
-    font-size: 34px;
-}
-
-.time-box small {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 9px;
-    letter-spacing: 1px;
-}
-
-/* BRIDE AND GROOM */
-
-.couple-grid {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    max-width: 750px;
-    margin: auto;
-}
-
-.person {
-    width: 230px;
-    max-width: 100%;
-}
-
-.person img {
-    width: 100%;
-    height: 290px;
-    object-fit: cover;
-    border-radius: 120px 120px 0 0;
-    border: 5px solid #fffdf8;
-    outline: 1px solid var(--gold);
-}
-
-.person h2 {
-    margin: 25px 0 10px;
-}
-
-/* WEDDING VENUE */
-
-.venue-section {
-    background: #ede3d0;
-}
-
-.venue-card {
-    max-width: 570px;
-    margin: auto;
-    padding: 45px 20px;
-    border: 1px solid var(--gold);
-    background: #faf6ed;
-}
-
-.date-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin: 30px 0;
-}
-
-.date-number {
-    font-size: 65px;
-    border-left: 1px solid var(--gold);
-    border-right: 1px solid var(--gold);
-    padding: 0 20px;
-}
-
-.gold-button {
-    display: inline-block;
-    padding: 15px 26px;
-    background: #9b8050;
-    border: none;
-    border-radius: 3px;
-    color: white;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-decoration: none;
-    margin: 15px 0;
-    cursor: pointer;
-}
-
-/* PHOTO GALLERY */
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    max-width: 850px;
-    margin: auto;
-}
-
-.gallery img {
-    width: 100%;
-    height: 360px;
-    object-fit: cover;
-    padding: 5px;
-    background: white;
-    border: 1px solid #d6c4a2;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 60px 20px;
-    background: #e9ddc8;
-}
-
-footer h2 {
-    font-size: 55px;
+.top-ornament {
+    color: var(--dark-gold);
+    font-size: 30px;
     margin-bottom: 15px;
 }
 
-/* SCROLL ANIMATIONS */
+.gold-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: var(--dark-gold);
+    margin: 25px auto;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+
+    content: "";
+    width: 65px;
+    height: 1px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        var(--gold),
+        transparent
+    );
+
+}
+
+/* SAVE THE DATE TITLE */
+
+.save-title {
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(29px, 7vw, 43px);
+
+    font-weight: 500;
+    margin: 15px 0;
+
+    color: var(--brown);
+
+}
+
+.entrance-card h1 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(42px, 9vw, 65px);
+    font-weight: 600;
+
+    margin: 24px 0 8px;
+    line-height: 1.1;
+
+}
+
+/* =================================
+   BRIDE AND GROOM PHOTO CIRCLES
+================================= */
+
+.cover-portraits {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+    margin: 30px 0;
+
+}
+
+.portrait {
+
+    width: clamp(95px, 27vw, 145px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    padding: 5px;
+
+    border: 3px double #ae8744;
+
+    background: #fffaf0;
+
+    box-shadow:
+        0 5px 20px #67481c25;
+
+    overflow: hidden;
+
+}
+
+.portrait img {
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+}
+
+.ampersand {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 40px;
+    color: var(--dark-gold);
+
+}
+
+#guestGreeting {
+    margin: 12px 0 20px;
+    color: #79603e;
+}
+
+.cover-date {
+
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+
+    margin: 15px 0 25px;
+
+}
+
+/* =================================
+   GOLDEN OPEN INVITATION BUTTON
+================================= */
+
+.gold-button {
+
+    display: inline-block;
+
+    padding: 16px 28px;
+
+    border: 1px solid #af8744;
+    border-radius: 40px;
+
+    background: linear-gradient(
+        120deg,
+        #876127,
+        #c8a263,
+        #9c7439
+    );
+
+    color: #ffffff;
+
+    font-family: 'Lato', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    box-shadow: 0 8px 25px #92703b40;
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+
+}
+
+.gold-button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px #92703b55;
+
+}
+
+.gold-button:disabled {
+    opacity: 0.75;
+    cursor: default;
+}
+
+#openButton {
+
+    width: 100%;
+    max-width: 360px;
+
+    font-size: 17px;
+    padding: 19px 20px;
+
+}
+
+.cover-footer {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+
+    color: #876b44;
+    margin-bottom: 0;
+
+}
+
+/* =================================
+   ROSE PETAL ANIMATION
+================================= */
+
+#petalContainer {
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+}
+
+.rose-petal {
+
+    position: absolute;
+
+    top: -60px;
+
+    border-radius:
+        75% 25% 65% 35%;
+
+    background: radial-gradient(
+        ellipse at 25% 20%,
+        #ffe0e4 0%,
+        #ec9cae 30%,
+        #c45170 70%,
+        #8d183b 100%
+    );
+
+    box-shadow:
+        inset 1px 1px 4px #ffffff55;
+
+    opacity: 0;
+
+    animation-name: fallingPetal;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+
+}
+
+@keyframes fallingPetal {
+
+    0% {
+
+        transform:
+            translate3d(0, -30px, 0)
+            rotate(0deg);
+
+        opacity: 0;
+
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    30% {
+
+        transform:
+            translate3d(var(--sway), 30vh, 0)
+            rotate(120deg);
+
+        opacity: 0.95;
+
+    }
+
+    65% {
+
+        transform:
+            translate3d(var(--reverse-sway), 70vh, 0)
+            rotate(280deg);
+
+        opacity: 0.9;
+
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+
+        transform:
+            translate3d(var(--sway), 115vh, 0)
+            rotate(480deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+/* =================================
+   MAIN WEDDING WEBSITE
+================================= */
+
+#main {
+
+    display: none;
+
+    background: var(--ivory);
+
+}
+
+#main.opened {
+
+    animation: mainReveal 1.8s ease;
+
+}
+
+@keyframes mainReveal {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+/* =================================
+   FULL SCREEN COUPLE PHOTOGRAPH
+================================= */
+
+.hero {
+
+    position: relative;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background:
+
+        linear-gradient(
+            to bottom,
+            #00000015,
+            #00000075
+        ),
+
+        url('couple%203.jpeg')
+        center center / cover no-repeat;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    color: white;
+
+    padding: 70px 20px;
+
+}
+
+.hero h1 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(50px, 12vw, 100px);
+
+    margin: 15px 0;
+
+    text-shadow: 0 4px 20px #00000070;
+
+}
+
+.hero p {
+
+    letter-spacing: 3px;
+
+    text-shadow: 0 2px 15px #00000080;
+
+}
+
+.hero-arrow {
+
+    color: white;
+
+    text-decoration: none;
+    font-size: 32px;
+
+    animation: arrowMove 2s infinite;
+
+}
+
+@keyframes arrowMove {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+
+}
+
+/* =================================
+   WELCOME SECTION
+================================= */
+
+.welcome {
+
+    background: linear-gradient(
+        #fffaf0,
+        #f7eedf
+    );
+
+}
+
+.content-width {
+
+    max-width: 650px;
+    margin: auto;
+
+}
+
+.ornament {
+
+    color: var(--dark-gold);
+    font-size: 33px;
+    margin: 20px 0;
+
+}
+
+.gold-line {
+
+    height: 1px;
+    width: 90px;
+
+    background: var(--gold);
+
+    margin: 25px auto;
+
+}
+
+/* =================================
+   WEDDING COUNTDOWN
+================================= */
+
+.countdown-section {
+
+    background: linear-gradient(
+        140deg,
+        #eee0c3,
+        #fff8e9
+    );
+
+    border-top: 1px solid #c6a15b40;
+    border-bottom: 1px solid #c6a15b40;
+
+}
+
+.countdown {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+
+    max-width: 440px;
+
+    margin: 35px auto;
+
+}
+
+.time-box {
+
+    padding: 23px 5px;
+
+    background: #fffcf5;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 45px 45px 8px 8px;
+
+    box-shadow:
+        0 8px 20px #a6823e15;
+
+}
+
+.time-box span {
+
+    display: block;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(28px, 6vw, 43px);
+
+    font-weight: 600;
+
+}
+
+.time-box small {
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+}
+
+/* =================================
+   MEET THE COUPLE
+================================= */
+
+.couple-grid {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 35px;
+
+    flex-wrap: wrap;
+
+    max-width: 850px;
+    margin: 40px auto 0;
+
+}
+
+.person {
+
+    width: 260px;
+    max-width: 45%;
+
+}
+
+.person img {
+
+    width: 100%;
+
+    height: 330px;
+
+    object-fit: cover;
+
+    border-radius:
+        150px 150px 8px 8px;
+
+    padding: 6px;
+
+    border: 2px double var(--gold);
+
+    background: white;
+
+    box-shadow:
+        0 10px 25px #9c794322;
+
+}
+
+.person h2 {
+
+    margin: 22px 0 8px;
+
+}
+
+.person p {
+
+    color: var(--dark-gold);
+
+}
+
+/* =================================
+   WEDDING DETAILS
+================================= */
+
+.venue-section {
+
+    background: #eaddc4;
+
+}
+
+.venue-card {
+
+    max-width: 570px;
+
+    margin: auto;
+
+    padding: 65px 24px 35px;
+
+    background: linear-gradient(
+        #fffdf6,
+        #f7ecd9
+    );
+
+    border: 3px double var(--gold);
+
+    border-radius:
+        48% 48% 12px 12px /
+        22% 22% 12px 12px;
+
+    box-shadow:
+        0 15px 35px #86612920;
+
+}
+
+.date-row {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 30px 0;
+
+}
+
+.date-row span {
+
+    font-size: 13px;
+    letter-spacing: 1px;
+
+}
+
+.date-row .date-number {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 70px;
+
+    padding: 0 17px;
+
+    border-left: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+
+}
+
+.venue-name {
+
+    font-family: 'Playfair Display', Georgia, serif;
+
+    font-size: 25px;
+
+    line-height: 1.5;
+
+}
+
+/* =================================
+   PHOTO GALLERY
+================================= */
+
+.gallery {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    max-width: 900px;
+
+    margin: 35px auto;
+
+}
+
+.gallery img {
+
+    width: 100%;
+    height: 420px;
+
+    object-fit: cover;
+
+    padding: 6px;
+
+    background: white;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 120px 120px 5px 5px;
+
+    box-shadow:
+        0 12px 25px #8b69251f;
+
+}
+
+.gallery img:last-child {
+
+    grid-column: 1 / -1;
+
+    width: 70%;
+    max-width: 650px;
+
+    margin: auto;
+
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+
+    background: linear-gradient(
+        rgba(25, 16, 8, 0.80),
+        rgba(25, 16, 8, 0.87)
+    ),
+    url('opening-temple.jpg')
+    center / cover no-repeat;
+
+    color: #fff5e2;
+
+    padding: 80px 20px;
+
+}
+
+footer h2 {
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: 55px;
+
+    margin: 15px 0;
+
+}
+
+footer .ornament {
+
+    color: #e8c981;
+
+}
+
+/* =================================
+   SCROLL ANIMATION
+================================= */
 
 .reveal {
+
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 1s, transform 1s;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+
 }
 
 .reveal.visible {
+
     opacity: 1;
+
     transform: translateY(0);
+
 }
 
-/* MOBILE RESPONSIVE DESIGN */
+/* =================================
+   MOBILE PHONE OPTIMISATION
+================================= */
 
 @media (max-width: 600px) {
 
-    .gallery img {
-        height: 230px;
+    section {
+        padding: 60px 18px;
     }
 
-    .person {
-        width: 42%;
+    #cover {
+        padding: 22px 15px;
+    }
+
+    .entrance-card {
+        padding: 48px 20px 25px;
+    }
+
+    .cover-portraits {
+        gap: 10px;
+    }
+
+    .cover-date {
+        font-size: 19px;
+    }
+
+    .small {
+        letter-spacing: 2.5px;
+        font-size: 10px;
+    }
+
+    .countdown {
+        gap: 7px;
+    }
+
+    .time-box {
+        padding: 20px 3px;
+    }
+
+    .time-box small {
+        font-size: 8px;
+    }
+
+    .couple-grid {
+        gap: 20px;
     }
 
     .person img {
@@ -355,79 +998,167 @@ footer h2 {
     }
 
     .person h2 {
-        font-size: 38px;
+        font-size: 29px;
     }
 
-    .couple-grid {
-        gap: 22px;
+    .gallery img {
+        height: 230px;
+        border-radius: 75px 75px 5px 5px;
+    }
+
+    .gallery img:last-child {
+        width: 100%;
+        height: 340px;
+    }
+
+    .date-row {
+        gap: 9px;
+    }
+
+    .date-row span {
+        font-size: 11px;
+    }
+
+    .date-row .date-number {
+        font-size: 58px;
+        padding: 0 12px;
     }
 
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
 
     *, *::before, *::after {
+
         animation: none !important;
+
         transition: none !important;
+
         scroll-behavior: auto !important;
+
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- OPENING ENVELOPE -->
+<!-- ROSE PETALS -->
+
+<div id="petalContainer" aria-hidden="true"></div>
+
+<!-- =================================
+     GOLDEN ENTRANCE OPENING SCREEN
+================================= -->
 
 <section id="cover">
 
-    <div class="ornament">❦</div>
+    <div class="entrance-card">
 
-    <p class="small">A celebration of love</p>
+        <div class="top-ornament">❦</div>
 
-    <h1>Akhil &amp; Ardra</h1>
+        <p class="small">
+            Together with our families
+        </p>
 
-    <p id="guestGreeting">Dear Beloved Guest</p>
+        <h2 class="save-title">
+            Save the Date
+        </h2>
 
-    <button class="envelope"
-            aria-label="Open wedding invitation"
-            onclick="openInvitation(this)">
+        <div class="gold-divider">✦</div>
 
-        <span class="bottom-flap"></span>
+        <div class="cover-portraits">
 
-        <span class="flap"></span>
+            <div class="portrait">
 
-        <span class="seal">A&amp;A</span>
+                <img src="akhil.jpeg"
+                     alt="Akhil">
 
-    </button>
+            </div>
 
-    <p class="small">Tap to open your invitation</p>
+            <span class="ampersand">
+                &amp;
+            </span>
 
-    <p>05 · 09 · 2027</p>
+            <div class="portrait">
+
+                <img src="ardra.jpeg"
+                     alt="Ardra">
+
+            </div>
+
+        </div>
+
+        <h1>Akhil &amp; Ardra</h1>
+
+        <p id="guestGreeting">
+            Dear Beloved Guest
+        </p>
+
+        <div class="gold-divider">♡</div>
+
+        <p class="small">
+            The Wedding Celebration
+        </p>
+
+        <p class="cover-date">
+            Sunday, 5 September 2027
+        </p>
+
+        <button
+            id="openButton"
+            class="gold-button"
+            onclick="openInvitation()">
+
+            View Invitation &nbsp; ♡
+
+        </button>
+
+        <p class="cover-footer">
+
+            A beautiful beginning to our forever.
+
+        </p>
+
+    </div>
 
 </section>
 
-<!-- MAIN WEDDING WEBSITE -->
+<!-- =================================
+     MAIN WEDDING INVITATION
+================================= -->
 
 <main id="main">
 
-    <!-- OPENING COUPLE PHOTOGRAPH -->
+    <!-- MAIN COUPLE PHOTOGRAPH -->
 
     <section class="hero">
 
-        <p class="small">Together forever begins here</p>
+        <p class="small">
+
+            Together forever begins here
+
+        </p>
 
         <h1>Akhil &amp; Ardra</h1>
 
         <p>05 SEPTEMBER 2027</p>
 
         <a href="#welcome"
-           style="color:white;text-decoration:none;font-size:30px;"
+           class="hero-arrow"
            aria-label="Scroll to invitation">
 
-           ↓
+            ↓
 
         </a>
 
@@ -435,37 +1166,58 @@ footer h2 {
 
     <!-- WELCOME MESSAGE -->
 
-    <section id="welcome" class="reveal">
+    <section id="welcome"
+             class="welcome reveal">
 
-        <div class="ornament">❦</div>
+        <div class="content-width">
 
-        <p class="small">With God's blessings</p>
+            <div class="ornament">❦</div>
 
-        <h2>We're Getting Married!</h2>
+            <p class="small">
 
-        <div class="gold-line"></div>
+                With love and blessings
 
-        <p>
-            Together with our families,
-            we joyfully invite you to celebrate
-            the beginning of our forever.
-        </p>
+            </p>
 
-        <p>
-            Your presence, love and blessings
-            will make our special day
-            even more beautiful.
-        </p>
+            <h2>
 
-        <div class="ornament">♡</div>
+                We're Getting Married!
+
+            </h2>
+
+            <div class="gold-line"></div>
+
+            <p>
+
+                Together with our families,
+                we joyfully invite you to celebrate
+                the beginning of our forever.
+
+            </p>
+
+            <p>
+
+                Your presence, love and blessings
+                will make our special day
+                even more beautiful.
+
+            </p>
+
+            <div class="ornament">♡</div>
+
+        </div>
 
     </section>
 
-    <!-- LIVE WEDDING COUNTDOWN -->
+    <!-- LIVE COUNTDOWN -->
 
     <section class="countdown-section reveal">
 
-        <p class="small">Counting down to forever</p>
+        <p class="small">
+
+            Counting down to forever
+
+        </p>
 
         <h2>Save the Date</h2>
 
@@ -516,36 +1268,42 @@ footer h2 {
     <section class="reveal">
 
         <p class="small">
+
             Two hearts, one beautiful beginning
+
         </p>
 
         <h2>Meet the Couple</h2>
 
-        <div class="couple-grid">
+        <div class="gold-divider">✦</div>
 
-            <!-- GROOM -->
+        <div class="couple-grid">
 
             <div class="person">
 
                 <img src="akhil.jpeg"
-                     alt="Akhil">
+                     alt="Akhil"
+                     loading="lazy">
 
                 <h2>Akhil</h2>
 
-                <p class="small">The Groom</p>
+                <p class="small">
+                    The Groom
+                </p>
 
             </div>
-
-            <!-- BRIDE -->
 
             <div class="person">
 
                 <img src="ardra.jpeg"
-                     alt="Ardra">
+                     alt="Ardra"
+                     loading="lazy">
 
                 <h2>Ardra</h2>
 
-                <p class="small">The Bride</p>
+                <p class="small">
+                    The Bride
+                </p>
 
             </div>
 
@@ -553,11 +1311,15 @@ footer h2 {
 
     </section>
 
-    <!-- WEDDING DETAILS -->
+    <!-- WEDDING VENUE -->
 
     <section class="venue-section reveal">
 
-        <p class="small">Join our celebration</p>
+        <p class="small">
+
+            Join our celebration
+
+        </p>
 
         <h2>Wedding Details</h2>
 
@@ -571,7 +1333,9 @@ footer h2 {
 
                 <span>SEPTEMBER</span>
 
-                <span class="date-number">05</span>
+                <span class="date-number">
+                    05
+                </span>
 
                 <span>2027</span>
 
@@ -581,23 +1345,29 @@ footer h2 {
 
             <div class="gold-line"></div>
 
-            <h3 style="font-size:27px;font-weight:normal;">
+            <h3 class="venue-name">
 
                 Pranavam Convention Center
 
             </h3>
 
             <p>
+
                 Bharanikavu, Kollam<br>
+
                 Kerala, India
+
             </p>
 
             <a class="gold-button"
+
                href="https://www.google.com/maps/search/?api=1&query=Pranavam+Convention+Center+Bharanikavu+Kollam"
+
                target="_blank"
+
                rel="noopener noreferrer">
 
-                GET DIRECTIONS
+                Get Directions
 
             </a>
 
@@ -609,21 +1379,44 @@ footer h2 {
 
     <section class="reveal">
 
-        <p class="small">Moments we cherish</p>
+        <p class="small">
+
+            Moments we cherish
+
+        </p>
 
         <h2>Our Memories</h2>
+
+        <div class="gold-divider">♡</div>
 
         <div class="gallery">
 
             <img src="couple%201.jpeg"
+
                  alt="Akhil and Ardra together"
+
                  loading="lazy">
 
             <img src="couple%202.jpeg"
+
                  alt="A beautiful moment together"
+
+                 loading="lazy">
+
+            <img src="couple%203.jpeg"
+
+                 alt="A cherished memory"
+
                  loading="lazy">
 
         </div>
+
+        <p>
+
+            Every love story is beautiful,
+            but ours is our favourite.
+
+        </p>
 
     </section>
 
@@ -634,14 +1427,22 @@ footer h2 {
         <div class="ornament">♡</div>
 
         <p>
+
             We can't wait to celebrate with you!
+
         </p>
 
-        <p class="small">With love</p>
+        <p class="small">
+
+            With love
+
+        </p>
 
         <h2>Akhil &amp; Ardra</h2>
 
         <p>05 · 09 · 2027</p>
+
+        <div class="ornament">❦</div>
 
     </footer>
 
@@ -649,97 +1450,246 @@ footer h2 {
 
 <script>
 
-/* PERSONALISED GUEST GREETING */
+/* =================================
+   PERSONALISED GUEST GREETING
+================================= */
 
 const guest = new URLSearchParams(
+
     window.location.search
+
 ).get('guest');
 
 if (guest && guest.trim()) {
 
     document.getElementById(
+
         'guestGreeting'
+
     ).textContent = 'Dear ' + guest;
 
 }
 
-/* ENVELOPE OPENING ANIMATION */
+/* =================================
+   ROSE PETAL SHOWER
+   STARTS ONLY WHEN CLICKED
+================================= */
 
-function openInvitation(envelope) {
+function createRosePetals() {
 
-    envelope.disabled = true;
+    if (
 
-    envelope.classList.add('open');
+        window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
 
-    setTimeout(function() {
+    ) {
 
-        document.getElementById(
-            'cover'
-        ).style.display = 'none';
+        return;
 
-        document.getElementById(
-            'main'
-        ).style.display = 'block';
+    }
 
-        window.scrollTo(0, 0);
+    const container = document.getElementById(
+        'petalContainer'
+    );
 
-        document.querySelectorAll(
-            '.reveal'
-        ).forEach(function(section) {
+    for (let i = 0; i < 90; i++) {
 
-            observer.observe(section);
+        const petal = document.createElement(
+            'span'
+        );
 
-        });
+        petal.className = 'rose-petal';
 
-    }, 900);
+        const size = 12 + Math.random() * 23;
+
+        petal.style.width = size + 'px';
+
+        petal.style.height =
+            size * 0.75 + 'px';
+
+        petal.style.left =
+            Math.random() * 100 + '%';
+
+        petal.style.animationDuration =
+            (4 + Math.random() * 4) + 's';
+
+        petal.style.animationDelay =
+            (Math.random() * 2.2) + 's';
+
+        const sway =
+            30 + Math.random() * 110;
+
+        petal.style.setProperty(
+            '--sway',
+            sway + 'px'
+        );
+
+        petal.style.setProperty(
+            '--reverse-sway',
+            -sway + 'px'
+        );
+
+        container.appendChild(petal);
+
+        petal.addEventListener(
+
+            'animationend',
+
+            function() {
+
+                petal.remove();
+
+            },
+
+            { once: true }
+
+        );
+
+    }
 
 }
 
-/* WEDDING COUNTDOWN - INDIAN STANDARD TIME */
+/* =================================
+   OPEN INVITATION
+================================= */
+
+let invitationOpened = false;
+
+function openInvitation() {
+
+    if (invitationOpened) {
+
+        return;
+
+    }
+
+    invitationOpened = true;
+
+    const button = document.getElementById(
+        'openButton'
+    );
+
+    const cover = document.getElementById(
+        'cover'
+    );
+
+    const main = document.getElementById(
+        'main'
+    );
+
+    button.disabled = true;
+
+    button.textContent =
+        'Opening our celebration...';
+
+    // Begin falling rose petals
+
+    createRosePetals();
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    // Start cinematic entrance transition
+
+    setTimeout(function() {
+
+        cover.classList.add('closing');
+
+    }, reducedMotion ? 0 : 1000);
+
+    // Reveal the wedding website
+
+    setTimeout(function() {
+
+        cover.style.display = 'none';
+
+        main.style.display = 'block';
+
+        main.classList.add('opened');
+
+        window.scrollTo(0, 0);
+
+        startScrollAnimations();
+
+    }, reducedMotion ? 0 : 2400);
+
+}
+
+/* =================================
+   WEDDING COUNTDOWN
+   INDIAN STANDARD TIME
+================================= */
 
 const weddingDate = new Date(
+
     '2027-09-05T11:00:00+05:30'
+
 ).getTime();
 
 function updateCountdown() {
 
     const difference = Math.max(
-        0, weddingDate - Date.now()
+
+        0,
+
+        weddingDate - Date.now()
+
     );
 
     const days = Math.floor(
+
         difference / 86400000
+
     );
 
     const hours = Math.floor(
+
         difference / 3600000
+
     ) % 24;
 
     const minutes = Math.floor(
+
         difference / 60000
+
     ) % 60;
 
     const seconds = Math.floor(
+
         difference / 1000
+
     ) % 60;
 
-    document.getElementById('days')
-        .textContent = days;
+    document.getElementById(
+        'days'
+    ).textContent = days;
 
-    document.getElementById('hours')
-        .textContent = String(hours).padStart(2, '0');
+    document.getElementById(
+        'hours'
+    ).textContent =
+        String(hours).padStart(2, '0');
 
-    document.getElementById('minutes')
-        .textContent = String(minutes).padStart(2, '0');
+    document.getElementById(
+        'minutes'
+    ).textContent =
+        String(minutes).padStart(2, '0');
 
-    document.getElementById('seconds')
-        .textContent = String(seconds).padStart(2, '0');
+    document.getElementById(
+        'seconds'
+    ).textContent =
+        String(seconds).padStart(2, '0');
 
     if (difference === 0) {
 
         document.getElementById(
+
             'countdownMessage'
-        ).textContent = 'Our special day has arrived!';
+
+        ).textContent =
+
+            'Our special day has arrived!';
 
     }
 
@@ -749,29 +1699,74 @@ updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
-/* SCROLL REVEAL ANIMATIONS */
+/* =================================
+   SCROLL REVEAL ANIMATIONS
+================================= */
 
-const observer = new IntersectionObserver(
+function startScrollAnimations() {
 
-    function(entries) {
+    const sections = document.querySelectorAll(
+        '.reveal'
+    );
 
-        entries.forEach(function(entry) {
+    if (
 
-            if (entry.isIntersecting) {
+        !('IntersectionObserver' in window)
 
-                entry.target.classList.add('visible');
+        ||
 
-                observer.unobserve(entry.target);
+        window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
 
-            }
+    ) {
+
+        sections.forEach(function(section) {
+
+            section.classList.add('visible');
 
         });
 
-    }, { threshold: 0.08 }
+        return;
 
-);
+    }
+
+    const observer = new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'visible'
+                    );
+
+                    observer.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            });
+
+        },
+
+        { threshold: 0.08 }
+
+    );
+
+    sections.forEach(function(section) {
+
+        observer.observe(section);
+
+    });
+
+}
 
 </script>
 
 </body>
+
 </html>
