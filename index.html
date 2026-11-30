@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Akhil & Ardra | Wedding Invitation</title>
 
 <style>
@@ -59,9 +60,7 @@ button {
     line-height: 1.8;
 }
 
-/* ==============================
-   GOLDEN OPENING BACKGROUND
-============================== */
+/* GOLDEN OPENING BACKGROUND */
 
 #cover {
     position: relative;
@@ -96,16 +95,13 @@ button {
     z-index: 1;
 }
 
-/* ==============================
-   VINTAGE INVITATION CARD
-============================== */
+/* VINTAGE INVITATION CARD */
 
 .invitation-card {
     position: relative;
     z-index: 2;
     width: 100%;
     max-width: 440px;
-
     padding: 35px 24px 28px;
 
     background: linear-gradient(
@@ -116,7 +112,6 @@ button {
     );
 
     color: var(--beige);
-
     border: 1.5px solid #d6b77d;
     border-radius: 16px;
 
@@ -137,6 +132,7 @@ button {
 }
 
 @keyframes cardArrival {
+
     from {
         opacity: 0;
         transform: translateY(25px);
@@ -148,9 +144,7 @@ button {
     }
 }
 
-/* ==============================
-   GOLDEN CORNER DECORATIONS
-============================== */
+/* GOLDEN CORNER DECORATIONS */
 
 .corner {
     position: absolute;
@@ -185,9 +179,7 @@ button {
     transform: rotate(180deg);
 }
 
-/* ==============================
-   OPENING PAGE TEXT
-============================== */
+/* OPENING PAGE TEXT */
 
 .cover-small {
     color: #efdfc4;
@@ -231,9 +223,7 @@ button {
     margin: 22px 0 5px;
 }
 
-/* ==============================
-   GOLDEN DIVIDERS
-============================== */
+/* GOLDEN DIVIDERS */
 
 .gold-divider {
     display: flex;
@@ -249,6 +239,7 @@ button {
     content: "";
     width: 65px;
     height: 1px;
+
     background: linear-gradient(
         to right,
         transparent,
@@ -257,21 +248,15 @@ button {
     );
 }
 
-/* ==============================
-   CHILDHOOD PHOTOGRAPH
-============================== */
+/* CHILDHOOD PHOTOGRAPH */
 
 .childhood-frame {
     width: 100%;
     border: 1px solid #d6b77d;
     border-radius: 8px;
     padding: 5px;
-
     background: #b89b69;
-
-    box-shadow:
-        0 8px 22px #38271944;
-
+    box-shadow: 0 8px 22px #38271944;
     overflow: hidden;
 }
 
@@ -282,9 +267,7 @@ button {
     border-radius: 4px;
 }
 
-/* ==============================
-   GOLDEN INVITATION BUTTON
-============================== */
+/* GOLDEN INVITATION BUTTON */
 
 .gold-button {
     display: inline-block;
@@ -300,15 +283,12 @@ button {
     );
 
     color: #382719;
-
     font-family: Georgia, serif;
     font-size: 16px;
     font-weight: bold;
-
     text-decoration: none;
 
-    box-shadow:
-        0 5px 20px #25170933;
+    box-shadow: 0 5px 20px #25170933;
 
     transition:
         transform 0.3s,
@@ -335,17 +315,13 @@ button {
     opacity: 0.85;
 }
 
-/* ==============================
-   FLOATING ROSE PETALS
-   BEHIND THE INVITATION
-============================== */
+/* FLOATING ROSE PETALS */
 
 .ambient-petal {
     position: absolute;
     top: -50px;
     left: var(--x);
     width: var(--size);
-
     pointer-events: none;
 
     animation:
@@ -373,7 +349,6 @@ button {
         transform:
             translate3d(0, -35px, 0)
             rotate(0deg);
-
         opacity: 0;
     }
 
@@ -385,7 +360,7 @@ button {
         transform:
             translate3d(
                 var(--drift),
-                calc(var(--fall-distance) * 0.3),
+                var(--fall30),
                 0
             )
             rotate(100deg);
@@ -395,11 +370,10 @@ button {
         transform:
             translate3d(
                 var(--reverse),
-                calc(var(--fall-distance) * 0.65),
+                var(--fall65),
                 0
             )
             rotate(240deg);
-
         opacity: 0.9;
     }
 
@@ -407,16 +381,16 @@ button {
         transform:
             translate3d(
                 var(--drift),
-                calc(var(--fall-distance) + 100px),
+                var(--fallEnd),
                 0
             )
             rotate(400deg);
-
         opacity: 0;
     }
 }
 
 @keyframes flutter {
+
     from {
         transform: rotateY(-45deg);
     }
@@ -426,19 +400,14 @@ button {
     }
 }
 
-/* ==============================
-   FALLING GOLDEN GLITTER
-============================== */
+/* FALLING GOLDEN GLITTER */
 
 .fall-glitter {
     position: absolute;
     top: -30px;
     left: var(--x);
-
     color: #f1d79a;
-
     font-size: var(--size);
-
     pointer-events: none;
 
     text-shadow:
@@ -458,7 +427,6 @@ button {
             translateY(-30px)
             scale(0.5)
             rotate(0deg);
-
         opacity: 0;
     }
 
@@ -470,12 +438,11 @@ button {
         transform:
             translate3d(
                 var(--drift),
-                calc(var(--fall-distance) * 0.25),
+                var(--fall25),
                 0
             )
             scale(1.1)
             rotate(90deg);
-
         opacity: 0.9;
     }
 
@@ -483,12 +450,11 @@ button {
         transform:
             translate3d(
                 var(--reverse),
-                calc(var(--fall-distance) * 0.5),
+                var(--fall50),
                 0
             )
             scale(0.5)
             rotate(180deg);
-
         opacity: 0.45;
     }
 
@@ -496,12 +462,11 @@ button {
         transform:
             translate3d(
                 var(--drift),
-                calc(var(--fall-distance) * 0.75),
+                var(--fall75),
                 0
             )
             scale(1)
             rotate(270deg);
-
         opacity: 1;
     }
 
@@ -509,19 +474,16 @@ button {
         transform:
             translate3d(
                 var(--reverse),
-                calc(var(--fall-distance) + 60px),
+                var(--fallEnd),
                 0
             )
             scale(0.6)
             rotate(360deg);
-
         opacity: 0;
     }
 }
 
-/* ==============================
-   ROSE PETAL SHOWER ON CLICK
-============================== */
+/* ROSE PETAL SHOWER ON CLICK */
 
 #petalShower {
     position: fixed;
@@ -536,9 +498,7 @@ button {
     top: -60px;
     left: var(--x);
     width: var(--size);
-
     pointer-events: none;
-
     opacity: 0;
 
     animation:
@@ -561,7 +521,6 @@ button {
         transform:
             translate3d(0, -20px, 0)
             rotate(0deg);
-
         opacity: 0;
     }
 
@@ -577,7 +536,6 @@ button {
                 0
             )
             rotate(120deg);
-
         opacity: 0.95;
     }
 
@@ -589,7 +547,6 @@ button {
                 0
             )
             rotate(280deg);
-
         opacity: 0.9;
     }
 
@@ -601,14 +558,11 @@ button {
                 0
             )
             rotate(460deg);
-
         opacity: 0;
     }
 }
 
-/* ==============================
-   MAIN WEDDING WEBSITE
-============================== */
+/* MAIN WEDDING WEBSITE */
 
 #main {
     display: none;
@@ -619,6 +573,7 @@ button {
 }
 
 @keyframes mainArrival {
+
     from {
         opacity: 0;
     }
@@ -643,9 +598,7 @@ section h2 {
     margin: 20px 0;
 }
 
-/* ==============================
-   PRESENT-DAY COUPLE PHOTO
-============================== */
+/* PRESENT-DAY COUPLE PHOTO */
 
 .hero {
     min-height: 100vh;
@@ -657,26 +610,23 @@ section h2 {
             rgba(0,0,0,0.10),
             rgba(30,18,8,0.65)
         ),
-        url('couple%203.jpeg')
+        url('couple%201.jpeg')
         center center / cover no-repeat;
+
+    background-color: #594022;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-
     color: #fff5e2;
-
     padding: 65px 20px;
 }
 
 .hero h1 {
     font-size: clamp(45px, 10vw, 90px);
-
     margin: 15px 0;
-
-    text-shadow:
-        0 3px 15px #00000070;
+    text-shadow: 0 3px 15px #00000070;
 }
 
 .hero p {
@@ -691,6 +641,7 @@ section h2 {
 }
 
 @keyframes arrowMove {
+
     0%,100% {
         transform: translateY(0);
     }
@@ -700,9 +651,7 @@ section h2 {
     }
 }
 
-/* ==============================
-   WELCOME MESSAGE
-============================== */
+/* WELCOME MESSAGE */
 
 .welcome {
     background: linear-gradient(
@@ -721,9 +670,7 @@ section h2 {
     line-height: 1.9;
 }
 
-/* ==============================
-   WEDDING COUNTDOWN
-============================== */
+/* WEDDING COUNTDOWN */
 
 .countdown-section {
     background: #eaddc3;
@@ -742,14 +689,9 @@ section h2 {
 .time-box {
     padding: 22px 4px;
     border: 1px solid #c6a15b;
-
     background: #fffaf0;
-
-    border-radius:
-        40px 40px 8px 8px;
-
-    box-shadow:
-        0 5px 15px #80613815;
+    border-radius: 40px 40px 8px 8px;
+    box-shadow: 0 5px 15px #80613815;
 }
 
 .time-box span {
@@ -764,9 +706,7 @@ section h2 {
     letter-spacing: 0.7px;
 }
 
-/* ==============================
-   MEET THE COUPLE
-============================== */
+/* MEET THE COUPLE */
 
 .couple-grid {
     display: flex;
@@ -785,29 +725,19 @@ section h2 {
     display: block;
     width: 100%;
     height: 320px;
-
     object-fit: cover;
-
-    border-radius:
-        150px 150px 8px 8px;
-
+    border-radius: 150px 150px 8px 8px;
     padding: 5px;
-
     background: #fffaf0;
-
     border: 2px double #b08d52;
-
-    box-shadow:
-        0 8px 20px #80613820;
+    box-shadow: 0 8px 20px #80613820;
 }
 
 .person h2 {
     margin: 25px 0 8px;
 }
 
-/* ==============================
-   WEDDING VENUE
-============================== */
+/* WEDDING VENUE */
 
 .venue-section {
     background: linear-gradient(
@@ -819,26 +749,21 @@ section h2 {
 .venue-card {
     max-width: 550px;
     margin: auto;
-
     padding: 45px 20px;
-
     background: #fffaf0;
-
     border: 3px double #b08d52;
 
     border-radius:
         48% 48% 12px 12px /
         18% 18% 12px 12px;
 
-    box-shadow:
-        0 10px 30px #80613820;
+    box-shadow: 0 10px 30px #80613820;
 }
 
 .date-row {
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 13px;
     margin: 30px 0;
 }
@@ -849,9 +774,7 @@ section h2 {
 
 .date-row .date-number {
     font-size: 65px;
-
     padding: 0 16px;
-
     border-left: 1px solid #b08d52;
     border-right: 1px solid #b08d52;
 }
@@ -861,9 +784,7 @@ section h2 {
     line-height: 1.5;
 }
 
-/* ==============================
-   PHOTO GALLERY
-============================== */
+/* PHOTO GALLERY */
 
 .gallery {
     display: grid;
@@ -879,23 +800,16 @@ section h2 {
     width: 100%;
     height: 380px;
     object-fit: cover;
-
     padding: 5px;
     border: 1px solid #b08d52;
-
     background: white;
-
-    border-radius:
-        100px 100px 6px 6px;
+    border-radius: 100px 100px 6px 6px;
 }
 
-/* ==============================
-   CLOSING SECTION
-============================== */
+/* CLOSING SECTION */
 
 footer {
     padding: 80px 20px;
-
     color: var(--beige);
 
     background:
@@ -917,9 +831,7 @@ footer .ornament {
     color: #d1b27b;
 }
 
-/* ==============================
-   SCROLL ANIMATIONS
-============================== */
+/* SCROLL ANIMATIONS */
 
 .reveal {
     opacity: 0;
@@ -935,9 +847,7 @@ footer .ornament {
     transform: translateY(0);
 }
 
-/* ==============================
-   MOBILE OPTIMISATION
-============================== */
+/* MOBILE OPTIMISATION */
 
 @media (max-width: 600px) {
 
@@ -986,8 +896,7 @@ footer .ornament {
 
     .gallery img {
         height: 230px;
-        border-radius:
-            65px 65px 5px 5px;
+        border-radius: 65px 65px 5px 5px;
     }
 
     .date-row {
@@ -1004,6 +913,8 @@ footer .ornament {
     }
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
 
     *, *::before, *::after {
@@ -1017,6 +928,10 @@ footer .ornament {
         transform: none;
     }
 
+    #ambientParticles,
+    #petalShower {
+        display: none;
+    }
 }
 
 </style>
@@ -1026,12 +941,9 @@ footer .ornament {
 
 <!-- ROSE PETAL SHOWER -->
 
-<div id="petalShower"
-     aria-hidden="true"></div>
+<div id="petalShower" aria-hidden="true"></div>
 
-<!-- ==============================
-     OPENING INVITATION
-============================== -->
+<!-- OPENING INVITATION -->
 
 <section id="cover">
 
@@ -1062,11 +974,11 @@ footer .ornament {
 
         <div class="gold-divider">✦</div>
 
-        <!-- CHILDHOOD PHOTO -->
+        <!-- CHILDHOOD PHOTO: COUPLE 3 -->
 
         <div class="childhood-frame">
 
-            <img src="childhood.png"
+            <img src="couple%203.jpeg"
                  alt="Akhil and Ardra childhood photograph">
 
         </div>
@@ -1105,9 +1017,7 @@ footer .ornament {
 
 </section>
 
-<!-- ==============================
-     MAIN WEDDING WEBSITE
-============================== -->
+<!-- MAIN WEDDING WEBSITE -->
 
 <main id="main">
 
@@ -1185,35 +1095,23 @@ footer .ornament {
         <div class="countdown">
 
             <div class="time-box">
-
                 <span id="days">00</span>
-
                 <small>DAYS</small>
-
             </div>
 
             <div class="time-box">
-
                 <span id="hours">00</span>
-
                 <small>HOURS</small>
-
             </div>
 
             <div class="time-box">
-
                 <span id="minutes">00</span>
-
                 <small>MINUTES</small>
-
             </div>
 
             <div class="time-box">
-
                 <span id="seconds">00</span>
-
                 <small>SECONDS</small>
-
             </div>
 
         </div>
@@ -1284,9 +1182,7 @@ footer .ornament {
 
                 <span>SEPTEMBER</span>
 
-                <span class="date-number">
-                    05
-                </span>
+                <span class="date-number">05</span>
 
                 <span>2027</span>
 
@@ -1297,16 +1193,12 @@ footer .ornament {
             <div class="gold-divider">♡</div>
 
             <h3 class="venue-name">
-
                 Pranavam Convention Center
-
             </h3>
 
             <p>
-
                 Bharanikavu, Kollam<br>
                 Kerala, India
-
             </p>
 
             <a class="gold-button"
@@ -1377,9 +1269,7 @@ footer .ornament {
 
 <script>
 
-/* ==============================
-   PERSONALISED GUEST GREETING
-============================== */
+/* PERSONALISED GUEST GREETING */
 
 const guest = new URLSearchParams(
     window.location.search
@@ -1393,9 +1283,15 @@ if (guest && guest.trim()) {
 
 }
 
-/* ==============================
-   REALISTIC ROSE PETAL DESIGN
-============================== */
+/* ANIMATION SETTINGS */
+
+const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
+const isMobile = window.innerWidth < 600;
+
+/* REALISTIC ROSE PETAL DESIGN */
 
 let petalID = 0;
 
@@ -1472,15 +1368,7 @@ function rosePetalSVG(index) {
 
 }
 
-/* ==============================
-   FLOATING PARTICLES
-============================== */
-
-const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-).matches;
-
-const isMobile = window.innerWidth < 600;
+/* FLOATING BACKGROUND PARTICLES */
 
 let ambientResizeObserver = null;
 
@@ -1494,9 +1382,30 @@ function startAmbientParticles() {
 
     function resizeLayer() {
 
+        const height = layer.clientHeight;
+
         layer.style.setProperty(
-            '--fall-distance',
-            layer.clientHeight + 'px'
+            '--fall25', height * 0.25 + 'px'
+        );
+
+        layer.style.setProperty(
+            '--fall30', height * 0.30 + 'px'
+        );
+
+        layer.style.setProperty(
+            '--fall50', height * 0.50 + 'px'
+        );
+
+        layer.style.setProperty(
+            '--fall65', height * 0.65 + 'px'
+        );
+
+        layer.style.setProperty(
+            '--fall75', height * 0.75 + 'px'
+        );
+
+        layer.style.setProperty(
+            '--fallEnd', height + 100 + 'px'
         );
 
     }
@@ -1538,18 +1447,15 @@ function startAmbientParticles() {
               Math.random() * (margin - 2);
 
         petal.style.setProperty(
-            '--x',
-            position + '%'
+            '--x', position + '%'
         );
 
         petal.style.setProperty(
-            '--size',
-            size + 'px'
+            '--size', size + 'px'
         );
 
         petal.style.setProperty(
-            '--speed',
-            speed + 's'
+            '--speed', speed + 's'
         );
 
         petal.style.setProperty(
@@ -1558,8 +1464,7 @@ function startAmbientParticles() {
         );
 
         petal.style.setProperty(
-            '--drift',
-            drift + 'px'
+            '--drift', drift + 'px'
         );
 
         petal.style.setProperty(
@@ -1583,9 +1488,7 @@ function startAmbientParticles() {
     const glitterCount = isMobile ? 28 : 40;
 
     const glitterShapes = [
-
         '✦', '✧', '•', '·'
-
     ];
 
     for (let i = 0; i < glitterCount; i++) {
@@ -1611,8 +1514,7 @@ function startAmbientParticles() {
               Math.random() * (margin - 1);
 
         glitter.style.setProperty(
-            '--x',
-            position + '%'
+            '--x', position + '%'
         );
 
         glitter.style.setProperty(
@@ -1621,8 +1523,7 @@ function startAmbientParticles() {
         );
 
         glitter.style.setProperty(
-            '--speed',
-            speed + 's'
+            '--speed', speed + 's'
         );
 
         glitter.style.setProperty(
@@ -1631,13 +1532,11 @@ function startAmbientParticles() {
         );
 
         glitter.style.setProperty(
-            '--drift',
-            drift + 'px'
+            '--drift', drift + 'px'
         );
 
         glitter.style.setProperty(
-            '--reverse',
-            -drift + 'px'
+            '--reverse', -drift + 'px'
         );
 
         layer.appendChild(glitter);
@@ -1648,9 +1547,7 @@ function startAmbientParticles() {
 
 startAmbientParticles();
 
-/* ==============================
-   ROSE PETAL SHOWER ON CLICK
-============================== */
+/* ROSE PETAL SHOWER ON CLICK */
 
 function releaseRosePetals() {
 
@@ -1699,8 +1596,7 @@ function releaseRosePetals() {
         );
 
         petal.style.setProperty(
-            '--drift',
-            drift + 'px'
+            '--drift', drift + 'px'
         );
 
         petal.style.setProperty(
@@ -1716,16 +1612,17 @@ function releaseRosePetals() {
         petal.innerHTML = rosePetalSVG(i);
 
         petal.addEventListener(
+
             'animationend',
+
             function(event) {
 
                 if (event.target === petal) {
-
                     petal.remove();
-
                 }
 
             }
+
         );
 
         layer.appendChild(petal);
@@ -1740,9 +1637,7 @@ function releaseRosePetals() {
 
 }
 
-/* ==============================
-   OPEN THE WEDDING INVITATION
-============================== */
+/* OPEN THE WEDDING INVITATION */
 
 let invitationOpened = false;
 
@@ -1769,19 +1664,13 @@ function openInvitation() {
     button.textContent =
         'Opening our celebration... ♡';
 
-    /* Rose petals start falling */
-
     releaseRosePetals();
-
-    /* Fade out childhood invitation */
 
     setTimeout(function() {
 
         cover.classList.add('departing');
 
     }, reducedMotion ? 0 : 650);
-
-    /* Reveal present-day photograph */
 
     setTimeout(function() {
 
@@ -1801,7 +1690,11 @@ function openInvitation() {
 
         main.classList.add('opened');
 
-        window.scrollTo(0, 0);
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'instant'
+        });
 
         startScrollAnimations();
 
@@ -1809,10 +1702,7 @@ function openInvitation() {
 
 }
 
-/* ==============================
-   LIVE WEDDING COUNTDOWN
-   INDIAN STANDARD TIME
-============================== */
+/* LIVE WEDDING COUNTDOWN */
 
 const weddingDate = new Date(
 
@@ -1880,9 +1770,7 @@ updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
-/* ==============================
-   SCROLL REVEAL ANIMATION
-============================== */
+/* SCROLL REVEAL ANIMATIONS */
 
 function startScrollAnimations() {
 
