@@ -1,29 +1,20 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Akhil & Ardra | Wedding Invitation</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
 <style>
 
-/* =================================
-   COLOUR THEME
-================================= */
-
 :root {
-    --ivory: #fffaf0;
-    --cream: #f4e8d3;
-    --gold: #c6a15b;
-    --dark-gold: #947039;
-    --brown: #594025;
-    --dark: #21170e;
+    --beige: #f5e7d0;
+    --gold: #d1b27b;
+    --antique: #806138;
+    --brown: #594022;
+    --bronze: #382719;
+    --ivory: #fff9ef;
 }
 
 * {
@@ -36,29 +27,20 @@ html {
 
 body {
     margin: 0;
+    font-family: Georgia, serif;
+    text-align: center;
     background: var(--ivory);
     color: var(--brown);
-    font-family: 'Lato', Arial, sans-serif;
-    text-align: center;
     overflow-x: hidden;
 }
 
 h1, h2, h3 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 500;
-}
-
-h1 {
-    font-size: clamp(38px, 8vw, 75px);
-}
-
-h2 {
-    font-size: clamp(30px, 6vw, 46px);
+    font-family: Georgia, serif;
+    font-weight: normal;
 }
 
 p {
-    font-size: 17px;
-    line-height: 1.9;
+    line-height: 1.8;
 }
 
 button, a {
@@ -70,444 +52,573 @@ button {
 }
 
 .small {
+    font-family: Arial, sans-serif;
     font-size: 11px;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    line-height: 2;
+    line-height: 1.8;
 }
 
-section {
-    padding: 80px 22px;
-}
-
-/* =================================
-   GOLDEN ARCHITECTURAL ENTRANCE
-================================= */
+/* ==============================
+   GOLDEN OPENING BACKGROUND
+============================== */
 
 #cover {
     position: relative;
+    isolation: isolate;
     min-height: 100vh;
     min-height: 100dvh;
-
-    background:
-        linear-gradient(
-            rgba(20, 12, 5, 0.35),
-            rgba(20, 12, 5, 0.55)
-        ),
-        url('opening-temple.jpg')
-        center center / cover no-repeat;
-
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 30px 18px;
-
-    transition:
-        opacity 1.4s ease,
-        transform 1.4s ease;
-}
-
-#cover::before {
-    content: "";
-    position: absolute;
-    inset: 0;
+    padding: 30px 28px;
+    overflow: hidden;
 
     background: radial-gradient(
-        ellipse at center,
-        transparent 10%,
-        rgba(20, 10, 2, 0.45) 100%
+        ellipse at 50% 30%,
+        #987744 0%,
+        #604725 55%,
+        #382719 100%
     );
 
-    pointer-events: none;
+    transition: opacity 1s ease;
 }
 
-#cover.closing {
+#cover.departing {
     opacity: 0;
-    transform: scale(1.05);
 }
 
-/* =================================
-   ROYAL SAVE THE DATE CARD
-================================= */
+#ambientParticles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
 
-.entrance-card {
+/* ==============================
+   VINTAGE INVITATION CARD
+============================== */
 
+.invitation-card {
     position: relative;
     z-index: 2;
-
     width: 100%;
-    max-width: 510px;
+    max-width: 440px;
 
-    padding: 65px 25px 35px;
+    padding: 35px 24px 28px;
 
     background: linear-gradient(
-        145deg,
-        rgba(255, 251, 239, 0.97),
-        rgba(240, 224, 192, 0.96)
+        150deg,
+        #806138,
+        #594022 65%,
+        #4a341e
     );
 
-    border: 3px double #c6a15b;
+    color: var(--beige);
 
-    border-radius:
-        49% 49% 18px 18px /
-        19% 19% 18px 18px;
+    border: 1.5px solid #d6b77d;
+    border-radius: 16px;
 
     box-shadow:
-        0 25px 65px #00000066,
-        inset 0 0 35px #c6a15b25;
+        0 20px 50px #21170e66,
+        inset 0 0 30px #d1b27b15;
 
-    animation: cardArrival 1.8s ease;
-
+    animation: cardArrival 1.5s ease;
 }
 
-.entrance-card::before {
-
+.invitation-card::before {
     content: "";
-
     position: absolute;
-    inset: 8px;
-
-    border: 1px solid #c6a15b80;
-
-    border-radius:
-        49% 49% 12px 12px /
-        18% 18% 12px 12px;
-
+    inset: 7px;
+    border: 1px solid #d6b77d35;
+    border-radius: 11px;
     pointer-events: none;
-
 }
 
 @keyframes cardArrival {
-
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
-/* GOLDEN DECORATIONS */
+/* ==============================
+   GOLDEN CORNER DECORATIONS
+============================== */
 
-.top-ornament {
-    color: var(--dark-gold);
-    font-size: 30px;
-    margin-bottom: 15px;
+.corner {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    color: #d1b27b;
+    font-size: 37px;
+    line-height: 1;
+    pointer-events: none;
 }
+
+.corner.top-left {
+    top: 12px;
+    left: 10px;
+}
+
+.corner.top-right {
+    top: 12px;
+    right: 10px;
+    transform: scaleX(-1);
+}
+
+.corner.bottom-left {
+    bottom: 12px;
+    left: 10px;
+    transform: scaleY(-1);
+}
+
+.corner.bottom-right {
+    bottom: 12px;
+    right: 10px;
+    transform: rotate(180deg);
+}
+
+/* ==============================
+   OPENING PAGE TEXT
+============================== */
+
+.cover-small {
+    color: #efdfc4;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+.save-title {
+    font-size: clamp(30px, 8vw, 43px);
+    margin: 17px 0;
+    color: var(--beige);
+}
+
+.couple-names {
+    font-size: clamp(35px, 9vw, 53px);
+    letter-spacing: -1px;
+    margin: 23px 0 10px;
+    color: var(--beige);
+}
+
+#guestGreeting {
+    font-size: 17px;
+    color: #efdfc4;
+    margin: 12px 0;
+}
+
+.cover-date {
+    font-size: clamp(16px, 4.5vw, 22px);
+    color: var(--beige);
+    margin: 15px 0 25px;
+}
+
+.cover-footer {
+    font-size: 13px;
+    font-style: italic;
+    color: #e9d6b7;
+    margin: 22px 0 5px;
+}
+
+/* ==============================
+   GOLDEN DIVIDERS
+============================== */
 
 .gold-divider {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 13px;
-    color: var(--dark-gold);
-    margin: 25px auto;
+    gap: 12px;
+    color: #dbbd85;
+    margin: 20px auto;
 }
 
 .gold-divider::before,
 .gold-divider::after {
-
     content: "";
     width: 65px;
     height: 1px;
-
     background: linear-gradient(
         to right,
         transparent,
-        var(--gold),
+        #d1b27b,
         transparent
     );
-
 }
 
-/* SAVE THE DATE TITLE */
+/* ==============================
+   CHILDHOOD PHOTOGRAPH
+============================== */
 
-.save-title {
-
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(29px, 7vw, 43px);
-
-    font-weight: 500;
-    margin: 15px 0;
-
-    color: var(--brown);
-
-}
-
-.entrance-card h1 {
-
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(42px, 9vw, 65px);
-    font-weight: 600;
-
-    margin: 24px 0 8px;
-    line-height: 1.1;
-
-}
-
-/* =================================
-   BRIDE AND GROOM PHOTO CIRCLES
-================================= */
-
-.cover-portraits {
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 12px;
-    margin: 30px 0;
-
-}
-
-.portrait {
-
-    width: clamp(95px, 27vw, 145px);
-    aspect-ratio: 1;
-
-    border-radius: 50%;
-
+.childhood-frame {
+    width: 100%;
+    border: 1px solid #d6b77d;
+    border-radius: 8px;
     padding: 5px;
 
-    border: 3px double #ae8744;
-
-    background: #fffaf0;
+    background: #b89b69;
 
     box-shadow:
-        0 5px 20px #67481c25;
+        0 8px 22px #38271944;
 
     overflow: hidden;
-
 }
 
-.portrait img {
-
+.childhood-frame img {
     display: block;
     width: 100%;
-    height: 100%;
-
-    border-radius: 50%;
-    object-fit: cover;
-
+    height: auto;
+    border-radius: 4px;
 }
 
-.ampersand {
-
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 40px;
-    color: var(--dark-gold);
-
-}
-
-#guestGreeting {
-    margin: 12px 0 20px;
-    color: #79603e;
-}
-
-.cover-date {
-
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 22px;
-
-    margin: 15px 0 25px;
-
-}
-
-/* =================================
-   GOLDEN OPEN INVITATION BUTTON
-================================= */
+/* ==============================
+   GOLDEN INVITATION BUTTON
+============================== */
 
 .gold-button {
-
     display: inline-block;
-
-    padding: 16px 28px;
-
-    border: 1px solid #af8744;
-    border-radius: 40px;
+    padding: 15px 26px;
+    border: 1px solid #e4c894;
+    border-radius: 35px;
 
     background: linear-gradient(
-        120deg,
-        #876127,
-        #c8a263,
-        #9c7439
+        110deg,
+        #b08d52,
+        #d1b27b,
+        #b49560
     );
 
-    color: #ffffff;
+    color: #382719;
 
-    font-family: 'Lato', Arial, sans-serif;
-    font-size: 15px;
-    font-weight: 700;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
 
     text-decoration: none;
 
-    box-shadow: 0 8px 25px #92703b40;
+    box-shadow:
+        0 5px 20px #25170933;
 
     transition:
         transform 0.3s,
         box-shadow 0.3s;
-
 }
 
 .gold-button:hover {
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 12px 30px #92703b55;
-
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #d1b27b44;
 }
 
-.gold-button:disabled {
-    opacity: 0.75;
-    cursor: default;
+.gold-button:focus-visible {
+    outline: 3px solid #fff5d9;
+    outline-offset: 4px;
 }
 
 #openButton {
-
     width: 100%;
-    max-width: 360px;
-
-    font-size: 17px;
-    padding: 19px 20px;
-
+    padding: 16px 20px;
 }
 
-.cover-footer {
-
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-style: italic;
-    font-size: 18px;
-
-    color: #876b44;
-    margin-bottom: 0;
-
+#openButton:disabled {
+    cursor: default;
+    opacity: 0.85;
 }
 
-/* =================================
-   ROSE PETAL ANIMATION
-================================= */
+/* ==============================
+   FLOATING ROSE PETALS
+   BEHIND THE INVITATION
+============================== */
 
-#petalContainer {
-
-    position: fixed;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    overflow: hidden;
+.ambient-petal {
+    position: absolute;
+    top: -50px;
+    left: var(--x);
+    width: var(--size);
 
     pointer-events: none;
 
-    z-index: 9999;
+    animation:
+        ambientFall var(--speed)
+        linear var(--delay) infinite;
 
-}
-
-.rose-petal {
-
-    position: absolute;
-
-    top: -60px;
-
-    border-radius:
-        75% 25% 65% 35%;
-
-    background: radial-gradient(
-        ellipse at 25% 20%,
-        #ffe0e4 0%,
-        #ec9cae 30%,
-        #c45170 70%,
-        #8d183b 100%
+    filter: drop-shadow(
+        1px 2px 3px #20100d44
     );
-
-    box-shadow:
-        inset 1px 1px 4px #ffffff55;
-
-    opacity: 0;
-
-    animation-name: fallingPetal;
-    animation-timing-function: linear;
-    animation-fill-mode: forwards;
-
 }
 
-@keyframes fallingPetal {
+.ambient-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    animation:
+        flutter var(--flutter)
+        ease-in-out infinite alternate;
+}
+
+@keyframes ambientFall {
 
     0% {
-
         transform:
-            translate3d(0, -30px, 0)
+            translate3d(0, -35px, 0)
             rotate(0deg);
 
         opacity: 0;
-
     }
 
     8% {
-        opacity: 1;
+        opacity: 0.95;
     }
 
     30% {
-
         transform:
-            translate3d(var(--sway), 30vh, 0)
-            rotate(120deg);
-
-        opacity: 0.95;
-
+            translate3d(
+                var(--drift),
+                calc(var(--fall-distance) * 0.3),
+                0
+            )
+            rotate(100deg);
     }
 
     65% {
-
         transform:
-            translate3d(var(--reverse-sway), 70vh, 0)
-            rotate(280deg);
+            translate3d(
+                var(--reverse),
+                calc(var(--fall-distance) * 0.65),
+                0
+            )
+            rotate(240deg);
 
         opacity: 0.9;
-
-    }
-
-    90% {
-        opacity: 0.8;
     }
 
     100% {
-
         transform:
-            translate3d(var(--sway), 115vh, 0)
-            rotate(480deg);
+            translate3d(
+                var(--drift),
+                calc(var(--fall-distance) + 100px),
+                0
+            )
+            rotate(400deg);
 
         opacity: 0;
-
     }
-
 }
 
-/* =================================
+@keyframes flutter {
+    from {
+        transform: rotateY(-45deg);
+    }
+
+    to {
+        transform: rotateY(55deg);
+    }
+}
+
+/* ==============================
+   FALLING GOLDEN GLITTER
+============================== */
+
+.fall-glitter {
+    position: absolute;
+    top: -30px;
+    left: var(--x);
+
+    color: #f1d79a;
+
+    font-size: var(--size);
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 5px #ffe9b5,
+        0 0 10px #e8c67f,
+        0 0 15px #d1a34b80;
+
+    animation:
+        glitterDrop var(--speed)
+        linear var(--delay) infinite;
+}
+
+@keyframes glitterDrop {
+
+    0% {
+        transform:
+            translateY(-30px)
+            scale(0.5)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    25% {
+        transform:
+            translate3d(
+                var(--drift),
+                calc(var(--fall-distance) * 0.25),
+                0
+            )
+            scale(1.1)
+            rotate(90deg);
+
+        opacity: 0.9;
+    }
+
+    50% {
+        transform:
+            translate3d(
+                var(--reverse),
+                calc(var(--fall-distance) * 0.5),
+                0
+            )
+            scale(0.5)
+            rotate(180deg);
+
+        opacity: 0.45;
+    }
+
+    75% {
+        transform:
+            translate3d(
+                var(--drift),
+                calc(var(--fall-distance) * 0.75),
+                0
+            )
+            scale(1)
+            rotate(270deg);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate3d(
+                var(--reverse),
+                calc(var(--fall-distance) + 60px),
+                0
+            )
+            scale(0.6)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+/* ==============================
+   ROSE PETAL SHOWER ON CLICK
+============================== */
+
+#petalShower {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.shower-petal {
+    position: absolute;
+    top: -60px;
+    left: var(--x);
+    width: var(--size);
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    animation:
+        showerFall var(--speed)
+        linear var(--delay) forwards;
+}
+
+.shower-petal svg {
+    display: block;
+    width: 100%;
+
+    animation:
+        flutter var(--flutter)
+        ease-in-out infinite alternate;
+}
+
+@keyframes showerFall {
+
+    0% {
+        transform:
+            translate3d(0, -20px, 0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    35% {
+        transform:
+            translate3d(
+                var(--drift),
+                35vh,
+                0
+            )
+            rotate(120deg);
+
+        opacity: 0.95;
+    }
+
+    70% {
+        transform:
+            translate3d(
+                var(--reverse),
+                75vh,
+                0
+            )
+            rotate(280deg);
+
+        opacity: 0.9;
+    }
+
+    100% {
+        transform:
+            translate3d(
+                var(--drift),
+                120vh,
+                0
+            )
+            rotate(460deg);
+
+        opacity: 0;
+    }
+}
+
+/* ==============================
    MAIN WEDDING WEBSITE
-================================= */
+============================== */
 
 #main {
-
     display: none;
-
-    background: var(--ivory);
-
 }
 
 #main.opened {
-
-    animation: mainReveal 1.8s ease;
-
+    animation: mainArrival 1.5s ease;
 }
 
-@keyframes mainReveal {
-
+@keyframes mainArrival {
     from {
         opacity: 0;
     }
@@ -515,474 +626,346 @@ section {
     to {
         opacity: 1;
     }
-
 }
 
-/* =================================
-   FULL SCREEN COUPLE PHOTOGRAPH
-================================= */
+section {
+    padding: 75px 22px;
+}
+
+section h2 {
+    font-size: clamp(30px, 7vw, 45px);
+    margin: 15px 0 25px;
+}
+
+.ornament {
+    color: #b08d52;
+    font-size: 32px;
+    margin: 20px 0;
+}
+
+/* ==============================
+   PRESENT-DAY COUPLE PHOTO
+============================== */
 
 .hero {
-
-    position: relative;
-
     min-height: 100vh;
     min-height: 100dvh;
 
     background:
-
         linear-gradient(
             to bottom,
-            #00000015,
-            #00000075
+            rgba(0,0,0,0.10),
+            rgba(30,18,8,0.65)
         ),
-
         url('couple%203.jpeg')
         center center / cover no-repeat;
 
     display: flex;
     flex-direction: column;
-
     align-items: center;
     justify-content: flex-end;
 
-    color: white;
+    color: #fff5e2;
 
-    padding: 70px 20px;
-
+    padding: 65px 20px;
 }
 
 .hero h1 {
-
-    font-family: 'Cormorant Garamond', Georgia, serif;
-
-    font-size: clamp(50px, 12vw, 100px);
+    font-size: clamp(45px, 10vw, 90px);
 
     margin: 15px 0;
 
-    text-shadow: 0 4px 20px #00000070;
-
+    text-shadow:
+        0 3px 15px #00000070;
 }
 
 .hero p {
-
-    letter-spacing: 3px;
-
-    text-shadow: 0 2px 15px #00000080;
-
+    text-shadow: 0 2px 10px #00000080;
 }
 
 .hero-arrow {
-
-    color: white;
-
-    text-decoration: none;
+    color: #fff5e2;
     font-size: 32px;
-
+    text-decoration: none;
     animation: arrowMove 2s infinite;
-
 }
 
 @keyframes arrowMove {
-
-    0%, 100% {
+    0%,100% {
         transform: translateY(0);
     }
 
     50% {
         transform: translateY(8px);
     }
-
 }
 
-/* =================================
-   WELCOME SECTION
-================================= */
+/* ==============================
+   WELCOME MESSAGE
+============================== */
 
 .welcome {
-
     background: linear-gradient(
         #fffaf0,
-        #f7eedf
+        #f0e3cc
     );
-
 }
 
 .content-width {
-
     max-width: 650px;
     margin: auto;
-
 }
 
-.ornament {
-
-    color: var(--dark-gold);
-    font-size: 33px;
-    margin: 20px 0;
-
+.content-width p {
+    font-size: 19px;
+    line-height: 1.9;
 }
 
-.gold-line {
-
-    height: 1px;
-    width: 90px;
-
-    background: var(--gold);
-
-    margin: 25px auto;
-
-}
-
-/* =================================
+/* ==============================
    WEDDING COUNTDOWN
-================================= */
+============================== */
 
 .countdown-section {
-
-    background: linear-gradient(
-        140deg,
-        #eee0c3,
-        #fff8e9
-    );
-
-    border-top: 1px solid #c6a15b40;
-    border-bottom: 1px solid #c6a15b40;
-
+    background: #eaddc3;
 }
 
 .countdown {
-
     display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0,1fr));
 
-    grid-template-columns: repeat(4, 1fr);
-
-    gap: 12px;
-
+    gap: 10px;
     max-width: 440px;
-
     margin: 35px auto;
-
 }
 
 .time-box {
+    padding: 22px 4px;
+    border: 1px solid #c6a15b;
 
-    padding: 23px 5px;
+    background: #fffaf0;
 
-    background: #fffcf5;
-
-    border: 1px solid var(--gold);
-
-    border-radius: 45px 45px 8px 8px;
+    border-radius:
+        40px 40px 8px 8px;
 
     box-shadow:
-        0 8px 20px #a6823e15;
-
+        0 5px 15px #80613815;
 }
 
 .time-box span {
-
     display: block;
-
-    font-family: 'Cormorant Garamond', Georgia, serif;
-
-    font-size: clamp(28px, 6vw, 43px);
-
-    font-weight: 600;
-
+    font-size: clamp(25px,6vw,40px);
+    margin-bottom: 8px;
 }
 
 .time-box small {
-
+    font-family: Arial, sans-serif;
     font-size: 9px;
-
-    letter-spacing: 1px;
-
+    letter-spacing: 0.7px;
 }
 
-/* =================================
+/* ==============================
    MEET THE COUPLE
-================================= */
+============================== */
 
 .couple-grid {
-
     display: flex;
-
     justify-content: center;
-
-    gap: 35px;
-
-    flex-wrap: wrap;
-
-    max-width: 850px;
-    margin: 40px auto 0;
-
+    gap: 30px;
+    max-width: 750px;
+    margin: 30px auto 0;
 }
 
 .person {
-
     width: 260px;
     max-width: 45%;
-
 }
 
 .person img {
-
+    display: block;
     width: 100%;
-
-    height: 330px;
+    height: 320px;
 
     object-fit: cover;
 
     border-radius:
         150px 150px 8px 8px;
 
-    padding: 6px;
+    padding: 5px;
 
-    border: 2px double var(--gold);
+    background: #fffaf0;
 
-    background: white;
+    border: 2px double #b08d52;
 
     box-shadow:
-        0 10px 25px #9c794322;
-
+        0 8px 20px #80613820;
 }
 
 .person h2 {
-
-    margin: 22px 0 8px;
-
+    margin: 25px 0 8px;
 }
 
-.person p {
-
-    color: var(--dark-gold);
-
-}
-
-/* =================================
-   WEDDING DETAILS
-================================= */
+/* ==============================
+   WEDDING VENUE
+============================== */
 
 .venue-section {
-
-    background: #eaddc4;
-
+    background: linear-gradient(
+        #e9dac0,
+        #f7eedc
+    );
 }
 
 .venue-card {
-
-    max-width: 570px;
-
+    max-width: 550px;
     margin: auto;
 
-    padding: 65px 24px 35px;
+    padding: 45px 20px;
 
-    background: linear-gradient(
-        #fffdf6,
-        #f7ecd9
-    );
+    background: #fffaf0;
 
-    border: 3px double var(--gold);
+    border: 3px double #b08d52;
 
     border-radius:
         48% 48% 12px 12px /
-        22% 22% 12px 12px;
+        18% 18% 12px 12px;
 
     box-shadow:
-        0 15px 35px #86612920;
-
+        0 10px 30px #80613820;
 }
 
 .date-row {
-
     display: flex;
-
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    gap: 15px;
-
+    gap: 13px;
     margin: 30px 0;
-
 }
 
 .date-row span {
-
     font-size: 13px;
-    letter-spacing: 1px;
-
 }
 
 .date-row .date-number {
+    font-size: 65px;
 
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    padding: 0 16px;
 
-    font-size: 70px;
-
-    padding: 0 17px;
-
-    border-left: 1px solid var(--gold);
-    border-right: 1px solid var(--gold);
-
+    border-left: 1px solid #b08d52;
+    border-right: 1px solid #b08d52;
 }
 
 .venue-name {
-
-    font-family: 'Playfair Display', Georgia, serif;
-
     font-size: 25px;
-
     line-height: 1.5;
-
 }
 
-/* =================================
+/* ==============================
    PHOTO GALLERY
-================================= */
+============================== */
 
 .gallery {
-
     display: grid;
-
     grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+        repeat(2,minmax(0,1fr));
 
-    gap: 18px;
-
-    max-width: 900px;
-
-    margin: 35px auto;
-
+    gap: 16px;
+    max-width: 850px;
+    margin: 30px auto;
 }
 
 .gallery img {
-
     width: 100%;
-    height: 420px;
-
+    height: 380px;
     object-fit: cover;
 
-    padding: 6px;
+    padding: 5px;
+    border: 1px solid #b08d52;
 
     background: white;
 
-    border: 1px solid var(--gold);
-
-    border-radius: 120px 120px 5px 5px;
-
-    box-shadow:
-        0 12px 25px #8b69251f;
-
+    border-radius:
+        100px 100px 6px 6px;
 }
 
-.gallery img:last-child {
-
-    grid-column: 1 / -1;
-
-    width: 70%;
-    max-width: 650px;
-
-    margin: auto;
-
-}
-
-/* =================================
-   FOOTER
-================================= */
+/* ==============================
+   CLOSING SECTION
+============================== */
 
 footer {
-
-    background: linear-gradient(
-        rgba(25, 16, 8, 0.80),
-        rgba(25, 16, 8, 0.87)
-    ),
-    url('opening-temple.jpg')
-    center / cover no-repeat;
-
-    color: #fff5e2;
-
     padding: 80px 20px;
 
+    color: var(--beige);
+
+    background:
+        linear-gradient(
+            rgba(40,25,12,0.80),
+            rgba(40,25,12,0.90)
+        ),
+        url('opening-temple.jpg')
+        center / cover no-repeat,
+        #594022;
 }
 
 footer h2 {
-
-    font-family: 'Cormorant Garamond', Georgia, serif;
-
-    font-size: 55px;
-
-    margin: 15px 0;
-
+    font-size: clamp(36px,8vw,55px);
+    margin: 20px 0;
 }
 
 footer .ornament {
-
-    color: #e8c981;
-
+    color: #d1b27b;
 }
 
-/* =================================
-   SCROLL ANIMATION
-================================= */
+/* ==============================
+   SCROLL ANIMATIONS
+============================== */
 
 .reveal {
-
     opacity: 0;
-
-    transform: translateY(35px);
+    transform: translateY(30px);
 
     transition:
-        opacity 1.2s ease,
-        transform 1.2s ease;
-
+        opacity 1s ease,
+        transform 1s ease;
 }
 
 .reveal.visible {
-
     opacity: 1;
-
     transform: translateY(0);
-
 }
 
-/* =================================
-   MOBILE PHONE OPTIMISATION
-================================= */
+/* ==============================
+   MOBILE OPTIMISATION
+============================== */
 
 @media (max-width: 600px) {
+
+    #cover {
+        padding: 22px 24px;
+    }
+
+    .invitation-card {
+        padding: 28px 18px 23px;
+    }
+
+    .cover-small {
+        letter-spacing: 1.8px;
+        font-size: 9px;
+    }
+
+    .corner {
+        font-size: 28px;
+        width: 30px;
+        height: 30px;
+    }
 
     section {
         padding: 60px 18px;
     }
 
-    #cover {
-        padding: 22px 15px;
-    }
-
-    .entrance-card {
-        padding: 48px 20px 25px;
-    }
-
-    .cover-portraits {
-        gap: 10px;
-    }
-
-    .cover-date {
-        font-size: 19px;
-    }
-
-    .small {
-        letter-spacing: 2.5px;
-        font-size: 10px;
-    }
-
     .countdown {
-        gap: 7px;
-    }
-
-    .time-box {
-        padding: 20px 3px;
+        gap: 6px;
     }
 
     .time-box small {
@@ -994,25 +977,21 @@ footer .ornament {
     }
 
     .person img {
-        height: 220px;
+        height: 230px;
     }
 
     .person h2 {
-        font-size: 29px;
+        font-size: 30px;
     }
 
     .gallery img {
         height: 230px;
-        border-radius: 75px 75px 5px 5px;
-    }
-
-    .gallery img:last-child {
-        width: 100%;
-        height: 340px;
+        border-radius:
+            65px 65px 5px 5px;
     }
 
     .date-row {
-        gap: 9px;
+        gap: 8px;
     }
 
     .date-row span {
@@ -1020,24 +999,17 @@ footer .ornament {
     }
 
     .date-row .date-number {
-        font-size: 58px;
-        padding: 0 12px;
+        font-size: 55px;
+        padding: 0 10px;
     }
-
 }
-
-/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
 
     *, *::before, *::after {
-
         animation: none !important;
-
         transition: none !important;
-
         scroll-behavior: auto !important;
-
     }
 
     .reveal {
@@ -1048,26 +1020,39 @@ footer .ornament {
 }
 
 </style>
-
 </head>
 
 <body>
 
-<!-- ROSE PETALS -->
+<!-- ROSE PETAL SHOWER -->
 
-<div id="petalContainer" aria-hidden="true"></div>
+<div id="petalShower"
+     aria-hidden="true"></div>
 
-<!-- =================================
-     GOLDEN ENTRANCE OPENING SCREEN
-================================= -->
+<!-- ==============================
+     OPENING INVITATION
+============================== -->
 
 <section id="cover">
 
-    <div class="entrance-card">
+    <div id="ambientParticles"
+         aria-hidden="true"></div>
 
-        <div class="top-ornament">❦</div>
+    <div class="invitation-card">
 
-        <p class="small">
+        <span class="corner top-left"
+              aria-hidden="true">❦</span>
+
+        <span class="corner top-right"
+              aria-hidden="true">❦</span>
+
+        <span class="corner bottom-left"
+              aria-hidden="true">❦</span>
+
+        <span class="corner bottom-right"
+              aria-hidden="true">❦</span>
+
+        <p class="cover-small">
             Together with our families
         </p>
 
@@ -1077,29 +1062,18 @@ footer .ornament {
 
         <div class="gold-divider">✦</div>
 
-        <div class="cover-portraits">
+        <!-- CHILDHOOD PHOTO -->
 
-            <div class="portrait">
+        <div class="childhood-frame">
 
-                <img src="akhil.jpeg"
-                     alt="Akhil">
-
-            </div>
-
-            <span class="ampersand">
-                &amp;
-            </span>
-
-            <div class="portrait">
-
-                <img src="ardra.jpeg"
-                     alt="Ardra">
-
-            </div>
+            <img src="childhood.png"
+                 alt="Akhil and Ardra childhood photograph">
 
         </div>
 
-        <h1>Akhil &amp; Ardra</h1>
+        <h1 class="couple-names">
+            Akhil &amp; Ardra
+        </h1>
 
         <p id="guestGreeting">
             Dear Beloved Guest
@@ -1107,7 +1081,7 @@ footer .ornament {
 
         <div class="gold-divider">♡</div>
 
-        <p class="small">
+        <p class="cover-small">
             The Wedding Celebration
         </p>
 
@@ -1115,48 +1089,45 @@ footer .ornament {
             Sunday, 5 September 2027
         </p>
 
-        <button
-            id="openButton"
-            class="gold-button"
-            onclick="openInvitation()">
+        <button id="openButton"
+                class="gold-button"
+                onclick="openInvitation()">
 
             View Invitation &nbsp; ♡
 
         </button>
 
         <p class="cover-footer">
-
             A beautiful beginning to our forever.
-
         </p>
 
     </div>
 
 </section>
 
-<!-- =================================
-     MAIN WEDDING INVITATION
-================================= -->
+<!-- ==============================
+     MAIN WEDDING WEBSITE
+============================== -->
 
 <main id="main">
 
-    <!-- MAIN COUPLE PHOTOGRAPH -->
+    <!-- PRESENT-DAY COUPLE PHOTO -->
 
     <section class="hero">
 
         <p class="small">
-
             Together forever begins here
-
         </p>
 
         <h1>Akhil &amp; Ardra</h1>
 
-        <p>05 SEPTEMBER 2027</p>
+        <p class="small">
+            05 September 2027
+        </p>
 
-        <a href="#welcome"
-           class="hero-arrow"
-           aria-label="Scroll to invitation">
+        <a class="hero-arrow"
+           href="#welcome"
+           aria-label="Scroll to wedding details">
 
             ↓
 
@@ -1174,33 +1145,23 @@ footer .ornament {
             <div class="ornament">❦</div>
 
             <p class="small">
-
                 With love and blessings
-
             </p>
 
-            <h2>
+            <h2>We're Getting Married!</h2>
 
-                We're Getting Married!
-
-            </h2>
-
-            <div class="gold-line"></div>
+            <div class="gold-divider">♡</div>
 
             <p>
-
                 Together with our families,
                 we joyfully invite you to celebrate
                 the beginning of our forever.
-
             </p>
 
             <p>
-
                 Your presence, love and blessings
                 will make our special day
                 even more beautiful.
-
             </p>
 
             <div class="ornament">♡</div>
@@ -1209,14 +1170,12 @@ footer .ornament {
 
     </section>
 
-    <!-- LIVE COUNTDOWN -->
+    <!-- WEDDING COUNTDOWN -->
 
     <section class="countdown-section reveal">
 
         <p class="small">
-
             Counting down to forever
-
         </p>
 
         <h2>Save the Date</h2>
@@ -1268,9 +1227,7 @@ footer .ornament {
     <section class="reveal">
 
         <p class="small">
-
             Two hearts, one beautiful beginning
-
         </p>
 
         <h2>Meet the Couple</h2>
@@ -1287,9 +1244,7 @@ footer .ornament {
 
                 <h2>Akhil</h2>
 
-                <p class="small">
-                    The Groom
-                </p>
+                <p class="small">The Groom</p>
 
             </div>
 
@@ -1301,9 +1256,7 @@ footer .ornament {
 
                 <h2>Ardra</h2>
 
-                <p class="small">
-                    The Bride
-                </p>
+                <p class="small">The Bride</p>
 
             </div>
 
@@ -1316,9 +1269,7 @@ footer .ornament {
     <section class="venue-section reveal">
 
         <p class="small">
-
             Join our celebration
-
         </p>
 
         <h2>Wedding Details</h2>
@@ -1343,7 +1294,7 @@ footer .ornament {
 
             <p>11:00 AM · IST</p>
 
-            <div class="gold-line"></div>
+            <div class="gold-divider">♡</div>
 
             <h3 class="venue-name">
 
@@ -1354,17 +1305,13 @@ footer .ornament {
             <p>
 
                 Bharanikavu, Kollam<br>
-
                 Kerala, India
 
             </p>
 
             <a class="gold-button"
-
                href="https://www.google.com/maps/search/?api=1&query=Pranavam+Convention+Center+Bharanikavu+Kollam"
-
                target="_blank"
-
                rel="noopener noreferrer">
 
                 Get Directions
@@ -1380,9 +1327,7 @@ footer .ornament {
     <section class="reveal">
 
         <p class="small">
-
             Moments we cherish
-
         </p>
 
         <h2>Our Memories</h2>
@@ -1392,30 +1337,18 @@ footer .ornament {
         <div class="gallery">
 
             <img src="couple%201.jpeg"
-
                  alt="Akhil and Ardra together"
-
                  loading="lazy">
 
             <img src="couple%202.jpeg"
-
-                 alt="A beautiful moment together"
-
-                 loading="lazy">
-
-            <img src="couple%203.jpeg"
-
-                 alt="A cherished memory"
-
+                 alt="A beautiful memory together"
                  loading="lazy">
 
         </div>
 
         <p>
-
             Every love story is beautiful,
             but ours is our favourite.
-
         </p>
 
     </section>
@@ -1427,16 +1360,10 @@ footer .ornament {
         <div class="ornament">♡</div>
 
         <p>
-
             We can't wait to celebrate with you!
-
         </p>
 
-        <p class="small">
-
-            With love
-
-        </p>
+        <p class="small">With love</p>
 
         <h2>Akhil &amp; Ardra</h2>
 
@@ -1450,125 +1377,380 @@ footer .ornament {
 
 <script>
 
-/* =================================
+/* ==============================
    PERSONALISED GUEST GREETING
-================================= */
+============================== */
 
 const guest = new URLSearchParams(
-
     window.location.search
-
 ).get('guest');
 
 if (guest && guest.trim()) {
 
     document.getElementById(
-
         'guestGreeting'
-
-    ).textContent = 'Dear ' + guest;
+    ).textContent = 'Dear ' + guest.trim();
 
 }
 
-/* =================================
-   ROSE PETAL SHOWER
-   STARTS ONLY WHEN CLICKED
-================================= */
+/* ==============================
+   REALISTIC ROSE PETAL DESIGN
+============================== */
 
-function createRosePetals() {
+let petalID = 0;
 
-    if (
+const petalColours = [
 
-        window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches
+    ['#ffe1df','#dfa0ae','#bf5b75','#92304c'],
 
-    ) {
+    ['#ffe9e8','#f2b8bf','#d77b91','#a34462'],
 
-        return;
+    ['#ffc7c8','#e57688','#bc3958','#76182f'],
+
+    ['#ffded7','#e8a0a1','#c96173','#8c3046']
+
+];
+
+function rosePetalSVG(index) {
+
+    const id = 'petalGradient' + petalID++;
+
+    const colour =
+        petalColours[index % petalColours.length];
+
+    return `
+
+        <svg viewBox="0 0 45 35"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+            <defs>
+
+                <radialGradient
+                    id="${id}"
+                    cx="35%"
+                    cy="25%"
+                    r="80%">
+
+                    <stop offset="0"
+                          stop-color="${colour[0]}"/>
+
+                    <stop offset=".35"
+                          stop-color="${colour[1]}"/>
+
+                    <stop offset=".75"
+                          stop-color="${colour[2]}"/>
+
+                    <stop offset="1"
+                          stop-color="${colour[3]}"/>
+
+                </radialGradient>
+
+            </defs>
+
+            <path
+                d="M5 6C12 -4 35 -2 41 11C48 24 20 38 10 31C0 25 -2 15 5 6Z"
+                fill="url(#${id})"/>
+
+            <path
+                d="M7 6Q23 3 35 10"
+                fill="none"
+                stroke="${colour[0]}"
+                stroke-opacity=".5"
+                stroke-width="1.5"/>
+
+            <path
+                d="M10 31Q25 21 41 11"
+                fill="none"
+                stroke="${colour[3]}"
+                stroke-opacity=".18"
+                stroke-width=".8"/>
+
+        </svg>
+
+    `;
+
+}
+
+/* ==============================
+   FLOATING PARTICLES
+============================== */
+
+const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
+const isMobile = window.innerWidth < 600;
+
+let ambientResizeObserver = null;
+
+function startAmbientParticles() {
+
+    if (reducedMotion) return;
+
+    const layer = document.getElementById(
+        'ambientParticles'
+    );
+
+    function resizeLayer() {
+
+        layer.style.setProperty(
+            '--fall-distance',
+            layer.clientHeight + 'px'
+        );
 
     }
 
-    const container = document.getElementById(
-        'petalContainer'
-    );
+    resizeLayer();
 
-    for (let i = 0; i < 90; i++) {
+    if ('ResizeObserver' in window) {
+
+        ambientResizeObserver =
+            new ResizeObserver(resizeLayer);
+
+        ambientResizeObserver.observe(layer);
+
+    }
+
+    /* FLOATING ROSE PETALS */
+
+    const petalCount = isMobile ? 14 : 22;
+
+    for (let i = 0; i < petalCount; i++) {
 
         const petal = document.createElement(
             'span'
         );
 
-        petal.className = 'rose-petal';
+        petal.className = 'ambient-petal';
 
-        const size = 12 + Math.random() * 23;
+        const speed = 9 + Math.random() * 9;
 
-        petal.style.width = size + 'px';
+        const size = 12 + Math.random() * 17;
 
-        petal.style.height =
-            size * 0.75 + 'px';
+        const drift = Math.random() * 80 - 40;
 
-        petal.style.left =
-            Math.random() * 100 + '%';
+        const margin = isMobile ? 12 : 28;
 
-        petal.style.animationDuration =
-            (4 + Math.random() * 4) + 's';
-
-        petal.style.animationDelay =
-            (Math.random() * 2.2) + 's';
-
-        const sway =
-            30 + Math.random() * 110;
+        const position = i % 2 === 0
+            ? Math.random() * margin
+            : 100 - margin +
+              Math.random() * (margin - 2);
 
         petal.style.setProperty(
-            '--sway',
-            sway + 'px'
+            '--x',
+            position + '%'
         );
 
         petal.style.setProperty(
-            '--reverse-sway',
-            -sway + 'px'
+            '--size',
+            size + 'px'
         );
 
-        container.appendChild(petal);
-
-        petal.addEventListener(
-
-            'animationend',
-
-            function() {
-
-                petal.remove();
-
-            },
-
-            { once: true }
-
+        petal.style.setProperty(
+            '--speed',
+            speed + 's'
         );
+
+        petal.style.setProperty(
+            '--delay',
+            (-Math.random() * speed) + 's'
+        );
+
+        petal.style.setProperty(
+            '--drift',
+            drift + 'px'
+        );
+
+        petal.style.setProperty(
+            '--reverse',
+            (-drift * 0.6) + 'px'
+        );
+
+        petal.style.setProperty(
+            '--flutter',
+            (1 + Math.random() * 1.5) + 's'
+        );
+
+        petal.innerHTML = rosePetalSVG(i);
+
+        layer.appendChild(petal);
+
+    }
+
+    /* FALLING GOLDEN GLITTER */
+
+    const glitterCount = isMobile ? 28 : 40;
+
+    const glitterShapes = [
+
+        '✦', '✧', '•', '·'
+
+    ];
+
+    for (let i = 0; i < glitterCount; i++) {
+
+        const glitter = document.createElement(
+            'span'
+        );
+
+        glitter.className = 'fall-glitter';
+
+        glitter.textContent =
+            glitterShapes[i % glitterShapes.length];
+
+        const speed = 5 + Math.random() * 5;
+
+        const drift = Math.random() * 30 - 15;
+
+        const margin = isMobile ? 14 : 28;
+
+        const position = i % 2 === 0
+            ? Math.random() * margin
+            : 100 - margin +
+              Math.random() * (margin - 1);
+
+        glitter.style.setProperty(
+            '--x',
+            position + '%'
+        );
+
+        glitter.style.setProperty(
+            '--size',
+            (5 + Math.random() * 11) + 'px'
+        );
+
+        glitter.style.setProperty(
+            '--speed',
+            speed + 's'
+        );
+
+        glitter.style.setProperty(
+            '--delay',
+            (-Math.random() * speed) + 's'
+        );
+
+        glitter.style.setProperty(
+            '--drift',
+            drift + 'px'
+        );
+
+        glitter.style.setProperty(
+            '--reverse',
+            -drift + 'px'
+        );
+
+        layer.appendChild(glitter);
 
     }
 
 }
 
-/* =================================
-   OPEN INVITATION
-================================= */
+startAmbientParticles();
+
+/* ==============================
+   ROSE PETAL SHOWER ON CLICK
+============================== */
+
+function releaseRosePetals() {
+
+    if (reducedMotion) return;
+
+    const layer = document.getElementById(
+        'petalShower'
+    );
+
+    layer.replaceChildren();
+
+    const count = isMobile ? 48 : 72;
+
+    for (let i = 0; i < count; i++) {
+
+        const petal = document.createElement(
+            'span'
+        );
+
+        petal.className = 'shower-petal';
+
+        const drift = Math.random() * 140 - 70;
+
+        petal.style.setProperty(
+            '--x',
+            Math.random() * 100 + '%'
+        );
+
+        petal.style.setProperty(
+            '--size',
+            (15 + Math.random() * 22) + 'px'
+        );
+
+        petal.style.setProperty(
+            '--speed',
+            (4 + Math.random() * 4) + 's'
+        );
+
+        petal.style.setProperty(
+            '--delay',
+            (
+                i < 16
+                ? Math.random() * 0.15
+                : Math.random() * 2.8
+            ) + 's'
+        );
+
+        petal.style.setProperty(
+            '--drift',
+            drift + 'px'
+        );
+
+        petal.style.setProperty(
+            '--reverse',
+            (-drift * 0.65) + 'px'
+        );
+
+        petal.style.setProperty(
+            '--flutter',
+            (0.7 + Math.random() * 1.1) + 's'
+        );
+
+        petal.innerHTML = rosePetalSVG(i);
+
+        petal.addEventListener(
+            'animationend',
+            function(event) {
+
+                if (event.target === petal) {
+
+                    petal.remove();
+
+                }
+
+            }
+        );
+
+        layer.appendChild(petal);
+
+    }
+
+    setTimeout(function() {
+
+        layer.replaceChildren();
+
+    }, 11200);
+
+}
+
+/* ==============================
+   OPEN THE WEDDING INVITATION
+============================== */
 
 let invitationOpened = false;
 
 function openInvitation() {
 
-    if (invitationOpened) {
-
-        return;
-
-    }
+    if (invitationOpened) return;
 
     invitationOpened = true;
-
-    const button = document.getElementById(
-        'openButton'
-    );
 
     const cover = document.getElementById(
         'cover'
@@ -1578,32 +1760,42 @@ function openInvitation() {
         'main'
     );
 
+    const button = document.getElementById(
+        'openButton'
+    );
+
     button.disabled = true;
 
     button.textContent =
-        'Opening our celebration...';
+        'Opening our celebration... ♡';
 
-    // Begin falling rose petals
+    /* Rose petals start falling */
 
-    createRosePetals();
+    releaseRosePetals();
 
-    const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    // Start cinematic entrance transition
+    /* Fade out childhood invitation */
 
     setTimeout(function() {
 
-        cover.classList.add('closing');
+        cover.classList.add('departing');
 
-    }, reducedMotion ? 0 : 1000);
+    }, reducedMotion ? 0 : 650);
 
-    // Reveal the wedding website
+    /* Reveal present-day photograph */
 
     setTimeout(function() {
 
         cover.style.display = 'none';
+
+        document.getElementById(
+            'ambientParticles'
+        ).replaceChildren();
+
+        if (ambientResizeObserver) {
+
+            ambientResizeObserver.disconnect();
+
+        }
 
         main.style.display = 'block';
 
@@ -1613,14 +1805,14 @@ function openInvitation() {
 
         startScrollAnimations();
 
-    }, reducedMotion ? 0 : 2400);
+    }, reducedMotion ? 0 : 1650);
 
 }
 
-/* =================================
-   WEDDING COUNTDOWN
+/* ==============================
+   LIVE WEDDING COUNTDOWN
    INDIAN STANDARD TIME
-================================= */
+============================== */
 
 const weddingDate = new Date(
 
@@ -1639,27 +1831,19 @@ function updateCountdown() {
     );
 
     const days = Math.floor(
-
         difference / 86400000
-
     );
 
     const hours = Math.floor(
-
         difference / 3600000
-
     ) % 24;
 
     const minutes = Math.floor(
-
         difference / 60000
-
     ) % 60;
 
     const seconds = Math.floor(
-
         difference / 1000
-
     ) % 60;
 
     document.getElementById(
@@ -1684,11 +1868,8 @@ function updateCountdown() {
     if (difference === 0) {
 
         document.getElementById(
-
             'countdownMessage'
-
         ).textContent =
-
             'Our special day has arrived!';
 
     }
@@ -1699,9 +1880,9 @@ updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
-/* =================================
-   SCROLL REVEAL ANIMATIONS
-================================= */
+/* ==============================
+   SCROLL REVEAL ANIMATION
+============================== */
 
 function startScrollAnimations() {
 
@@ -1711,13 +1892,9 @@ function startScrollAnimations() {
 
     if (
 
+        reducedMotion ||
+
         !('IntersectionObserver' in window)
-
-        ||
-
-        window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        ).matches
 
     ) {
 
@@ -1768,5 +1945,4 @@ function startScrollAnimations() {
 </script>
 
 </body>
-
 </html>
